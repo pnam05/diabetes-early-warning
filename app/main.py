@@ -96,6 +96,8 @@ class DiabetesWebHandler(BaseHTTPRequestHandler):
                     "status": "ok",
                     "model_loaded": PREDICTOR is not None,
                     "threshold": PREDICTOR.threshold if PREDICTOR else None,
+                    "weights": PREDICTOR.weights if PREDICTOR else None,
+                    "validation_summary": PREDICTOR.test_metrics if PREDICTOR else None,
                 },
             )
         else:

@@ -22,15 +22,14 @@ RUN pip install --upgrade pip \
     && pip install -r /tmp/req_no_torch.txt \
     && rm -f /tmp/req_no_torch.txt
 
-# Sao chép ứng dụng Web, mã nguồn, notebook, dữ liệu và mô hình
+# Sao chép ứng dụng Web (HTML + Streamlit), mã nguồn và 6 tệp mô hình Selected
 COPY app/ ./app/
 COPY src/ ./src/
-COPY notebooks/ ./notebooks/
-COPY data/ ./data/
 COPY models/ ./models/
-COPY README.md ./
+COPY .streamlit/ ./.streamlit/
+COPY streamlit_app.py README.md ./
 
-EXPOSE 8000 8888
+EXPOSE 8000 8501
 
-# Mặc định khởi chạy trang Web sàng lọc (http://localhost:8000)
+# Mặc định khởi chạy trang Web sàng lọc Clinical Studio (http://localhost:8000)
 CMD ["python", "-m", "app.main", "--host", "0.0.0.0", "--port", "8000"]

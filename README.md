@@ -29,36 +29,33 @@ python src/download_assets.py
 
 ```text
 DM/
-├── app/                                 # Trang Web đơn giản nhập 13 câu trả lời -> dự đoán & SHAP cục bộ
-│   ├── main.py                          # HTTP Server tích hợp sẵn (ThreadingHTTPServer, cổng 8000)
-│   ├── predictor.py                     # Nạp LR + DT + MLP (Selected) + Weighted Ensemble + SHAP
-│   └── static/index.html                # Giao diện khảo sát 1 trang gọn nhẹ
-├── streamlit_app.py                     # Giao diện Web Streamlit (tái sử dụng app/predictor.py, sẵn sàng deploy Cloud)
-├── .streamlit/config.toml               # Cấu hình theme giao diện Streamlit
+├── app/                                 # Giao diện Web Clinical Studio (HTML/CSS/JS + HTTP Server cổng 8000)
+│   ├── main.py                          # HTTP Server đa luồng tích hợp sẵn (ThreadingHTTPServer, cổng 8000)
+│   ├── predictor.py                     # Nạp LR + DT + MLP (Selected), Weighted Ensemble, SHAP, Radar & Luật If-Then
+│   └── static/index.html                # Giao diện sàng lọc 2 cột trực quan (Gauge F2, SHAP 2 chiều, Radar, Luật)
+├── streamlit_app.py                     # Giao diện Web Streamlit đồng bộ thiết kế, sẵn sàng deploy Streamlit Cloud
+├── .streamlit/config.toml               # Cấu hình theme giao diện chuẩn y tế cho Streamlit
 ├── data/
-│   ├── raw/                             # 3 tệp dữ liệu gốc BRFSS 2015 từ Kaggle
+│   ├── raw/                             # 3 tệp dữ liệu gốc BRFSS 2015 từ Kaggle (tải qua download_assets.py)
 │   ├── processed/                       # diabetes_full.csv (21 biến) & diabetes_selected.csv (13 biến)
 │   ├── link_data.txt                    # Liên kết tải Google Drive cho thư mục data/
 │   └── README.md                        # Từ điển dữ liệu chi tiết 22 cột
-├── models/                              # Checkpoints (.joblib, .pt, mlp_scaler_*.joblib), bảng CSV & cấu hình XAI/Web
+├── models/                              # 6 tệp mô hình Selected chạy Web ngay + link tải full checkpoints
 ├── notebooks/
 │   ├── 01_eda_feature_selection.ipynb   # EDA, Làm sạch, PCA, Đối chứng SMOTE/Undersampling & Top 13 đặc trưng
 │   ├── 02_model_A.ipynb                 # Mô hình A: Logistic Regression (L2, 5-fold OOF CV)
 │   ├── 03_model_B.ipynb                 # Mô hình B: Decision Tree CART (GridSearchCV 5-fold, OOF threshold, Luật If-Then)
 │   ├── 04_MLP_model.ipynb               # Mô hình C: Baseline MLP PyTorch (Early Stopping, lưu StandardScaler)
 │   ├── 05_ensemble_and_evaluation.ipynb # Soft Voting Ensemble (ngưỡng ngoài mẫu sạch), Phân tích lỗi, SHAP & LIME
-│   └── figures/                         # Biểu đồ EDA, PCA, Resampling, ROC/PR, SHAP, LIME & ảnh Web App
+│   └── figures/                         # Bộ biểu đồ EDA, PCA, Resampling, ROC/PR, SHAP, LIME & minh họa Web App
 ├── src/
 │   ├── metrics.py                       # Chia tập 80:20 (seed=42), tính metrics, tìm ngưỡng F2 & OOF CV
-│   ├── plot_eda.py                      # Script độc lập vẽ 7 biểu đồ EDA & PCA
 │   └── download_assets.py               # Script tải tự động data/ và models/ từ Google Drive
-├── DM_report/                           # Mã nguồn LaTeX báo cáo 5 Chương chuẩn CO3029 (biên dịch -> main.pdf)
+├── DM_report/                           # Mã nguồn LaTeX báo cáo 5 Chương chuẩn CO3029
 ├── Report_CO3029.pdf                    # Báo cáo hoàn chỉnh môn Khai phá Dữ liệu (CO3029)
-├── slides/
-│   └── diabetes_dm_presentation.pptx    # Slide thuyết trình nhóm môn CO3029
 ├── requirements.txt                     # Thư viện chạy Web App / Streamlit Cloud (PyTorch CPU gọn nhẹ)
-├── requirements-dev.txt                 # Thư viện đầy đủ chạy lại toàn bộ 5 notebooks & xuất slide
-├── Dockerfile                           # Đóng gói Docker chạy trực tiếp trang Web (cổng 8000)
+├── requirements-dev.txt                 # Thư viện đầy đủ chạy lại toàn bộ 5 notebooks
+├── Dockerfile                           # Đóng gói Docker chạy trực tiếp trang Web (cổng 8000 / 8501)
 └── README.md
 ```
 
