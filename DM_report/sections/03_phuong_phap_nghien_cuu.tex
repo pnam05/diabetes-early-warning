@@ -1,0 +1,110 @@
+\section{Phương pháp nghiên cứu}
+\label{sec:phuong_phap}
+
+\subsection{Phương pháp thu thập và khám phá dữ liệu CDC BRFSS 2015}
+Dữ liệu nghiên cứu được thu thập từ kho công khai Kaggle \cite{teboul2022kaggle} trích xuất từ cuộc khảo sát qua điện thoại CDC BRFSS 2015 ($441{,}456$ người dân Hoa Kỳ) \cite{cdc2015brfss}, gồm $253{,}680$ bản ghi hoàn chỉnh (không có giá trị khuyết \texttt{NaN}) trên $22$ cột. Đối chiếu chéo (\texttt{pd.crosstab}) ba tệp gốc phát hiện một lỗi ánh xạ quan trọng: tệp nhị phân mặc định \texttt{diabetes\_binary} đã gộp toàn bộ $4{,}631$ ca Tiền tiểu đường vào lớp $0$ (Khỏe mạnh), trong khi tệp \texttt{5050split} ($70{,}692$ mẫu) loại bỏ ngẫu nhiên $83.8\%$ lớp $0$ làm lệch mạnh phân phối dân số. Do đó, nhóm chọn \textbf{\texttt{diabetes\_012\_health\_indicators\_BRFSS2015.csv}} làm nguồn chính duy nhất.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig-data/fig01_target_distribution_and_prediabetes.png}
+    \caption{Đối chiếu cấu trúc nhãn 3 tệp dữ liệu gốc (A) và hồ sơ bệnh lý nền của nhóm Tiền tiểu đường tiệm cận nhóm Tiểu đường trên $N = 253{,}680$ (B).}
+    \label{fig:eda_target}
+\end{figure}
+
+Hình~\ref{fig:eda_target}B cho thấy nhóm Tiền tiểu đường có tỷ lệ cao huyết áp ($62.9\%$), mỡ máu cao ($62.1\%$) và béo phì $\text{BMI}\ge 30$ ($51.6\%$) vượt xa nhóm Không bệnh và tiến sát nhóm Tiểu đường, khẳng định cơ sở y sinh để gộp lớp $1.0$ và $2.0$ thành lớp dương $y = 1$ (Cảnh báo sớm, $39{,}977$ mẫu --- $15.76\%$). Nhóm phân loại $21$ đặc trưng đầu vào thành 3 nhóm thang đo: 3 biến liên tục/bán liên tục (\texttt{BMI}, \texttt{PhysHlth}, \texttt{MentHlth}), 4 biến thứ bậc (\texttt{GenHlth}, \texttt{Age}, \texttt{Income}, \texttt{Education}) và 14 biến nhị phân (bệnh lý nền, lối sống, tiếp cận y tế). Khảo sát EDA trực quan (Hình~\ref{fig:eda_bmi_ord} và Hình~\ref{fig:eda_binary}) ghi nhận:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \texttt{GenHlth} có tương quan mạnh nhất ($r = +0.299$): tỷ lệ mắc bệnh tăng hơn $12$ lần từ mức Xuất sắc ($3.3\%$) lên mức Kém ($40.7\%$). \texttt{Age} ($r = +0.189$) tăng gần $15$ lần đến đỉnh $24.9\%$ ở nhóm $70\text{--}74$ tuổi rồi giảm nhẹ về $21.3\%$ ở nhóm $\ge 80$ tuổi (\textit{Survivorship Bias}).
+    \item Trong 14 biến nhị phân, nhóm bệnh nền tim mạch -- chuyển hóa có tỷ số nguy cơ (\textit{Risk Ratio --- RR}) nổi trội: \texttt{HighBP} ($3.76\times$), \texttt{DiffWalk} ($2.73\times$), \texttt{HighChol} ($2.70\times$), \texttt{HeartDiseaseorAttack} ($2.58\times$), \texttt{Stroke} ($2.25\times$), còn \texttt{PhysActivity} có tác dụng bảo vệ ($0.57\times$). Ngược lại, \texttt{HvyAlcoholConsump} mang nhiễu ngược cắt ngang ($\text{RR} = 0.44\times$, \textit{Sick Quitter Effect}: người bệnh buộc kiêng rượu) và \texttt{CholCheck}/\texttt{AnyHealthcare} gần như hằng số ($>95\%$ bằng $1$, chịu thiên lệch phát hiện).
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig-data/fig02_continuous_features_and_bmi_outliers.png}
+    \caption{Phân phối mật độ \texttt{BMI} (A), phát hiện ngoại lai sụt giảm bất thường tại $\text{BMI} \ge 70$ (B), cùng quy luật của \texttt{PhysHlth} và \texttt{MentHlth} (C, D).}
+    \label{fig:eda_bmi_ord}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig-data/fig04_binary_features_risk_ratio.png}
+    \caption{Tỷ lệ mắc bệnh theo trạng thái $0/1$ (A) và Tỷ số Nguy cơ Risk Ratio trên 14 biến nhị phân (B).}
+    \label{fig:eda_binary}
+\end{figure}
+
+\subsection{Quy trình tiền xử lý, giảm chiều PCA và chọn lọc Top 13 đặc trưng}
+Quy trình làm sạch dữ liệu chuẩn \texttt{L.O.3} gồm ba bước nghiêm ngặt (tóm tắt tại Bảng~\ref{tab:cleaning_summary}):
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Định nghĩa nhãn cảnh báo sớm và tối ưu bộ nhớ:} Gộp $\texttt{Diabetes\_012} \in \{1.0, 2.0\} \to y = 1$; ép kiểu từ \texttt{float64} sang \texttt{int8}/\texttt{int16} giúp giảm RAM từ $42.58\text{ MB}$ xuống $5.56\text{ MB}$ (tiết kiệm $86.93\%$).
+    \item \textbf{Lọc ngoại lai sinh học $\text{BMI} \ge 70$:} Trên Hình~\ref{fig:eda_bmi_ord}B, tỷ lệ bệnh tăng đơn điệu tới $46.1\%$ ở nhóm BMI $60\text{--}69.9$ nhưng đột ngột tụt xuống $15.5\%$ ở $599$ bản ghi $\text{BMI} \ge 70$ (dấu hiệu lỗi nhập liệu/quy đổi đơn vị). Loại bỏ $599$ mẫu này đưa miền \texttt{BMI} về $[12, 69]$.
+    \item \textbf{Giải quyết xung đột nhãn biên quyết định:} Trong $253{,}081$ mẫu tồn tại $1{,}804$ tổ hợp $21$ đặc trưng trùng khít xuất hiện ở cả hai lớp. Để ưu tiên độ nhạy sàng lọc, nhóm giữ lại các mẫu dương và loại bỏ $4{,}096$ mẫu âm xung đột, thu được tập sạch \textbf{$248{,}985$ bản ghi} ($209{,}101$ lớp $0$ --- $83.98\%$; $39{,}884$ lớp $1$ --- $16.02\%$, tỷ lệ mất cân bằng $5.24 : 1$). Các bản ghi cùng đặc trưng và cùng nhãn vẫn được giữ nguyên.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Biến động quy mô dữ liệu qua các bước làm sạch (từ $253{,}680$ về $248{,}985$ mẫu sạch).}
+\label{tab:cleaning_summary}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Giai đoạn tiền xử lý} & \textbf{Tổng số mẫu} & \textbf{Lớp 0 (Âm)} & \textbf{Lớp 1 (Dương)} & \textbf{Loại bỏ} \\
+\midrule
+1. Gộp nhãn Cảnh báo sớm (\texttt{diabetes\_012}) & $253{,}680$ & $213{,}703$ ($84.24\%$) & $39{,}977$ ($15.76\%$) & $0$ \\
+2. Lọc ngoại lai cắt cận trên $\text{BMI} < 70$ & $253{,}081$ & $213{,}197$ ($84.24\%$) & $39{,}884$ ($15.76\%$) & $-599$ \\
+3. Xử lý xung đột nhãn biên (\textbf{Tập sạch}) & \textbf{248,985} & \textbf{209,101 (83.98\%)} & \textbf{39,884 (16.02\%)} & $-4{,}096$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Kiểm định đa cộng tuyến, giảm chiều PCA và chọn lọc Top 13 đặc trưng.}
+Toàn bộ $21$ biến có $\text{VIF} \in [1.025, 1.800] \ll 5.0$, khẳng định không xảy ra đa cộng tuyến nghiêm trọng (cặp tương quan lớn nhất là \texttt{GenHlth}--\texttt{PhysHlth} với $r = 0.52$). Phân tích \textbf{PCA} khớp riêng trên tập Train $80\%$ (Hình~\ref{fig:pca}) cho thấy hai thành phần chính đầu tiên chỉ giải thích được $25.04\%$ phương sai ($\text{PC1}=16.69\%, \text{PC2}=8.36\%$), cần tới $14/21$ thành phần để đạt $\ge 80\%$ và $17/21$ thành phần cho $\ge 90\%$ phương sai; phép chiếu 2D thể hiện độ chồng lấn tự nhiên rất lớn giữa hai lớp, giải thích nguyên nhân ranh giới phân lớp có giới hạn Bayes nội tại.
+
+Do PCA làm mất ngữ nghĩa câu hỏi khảo sát, nhóm dùng \textbf{Chọn lọc đặc trưng đa tiêu chí} (\textit{Composite Score} trung bình chuẩn hóa $[0, 100]$ của $|r|$, Mutual Information và Random Forest Gini, Hình~\ref{fig:fs}) để rút gọn $38.1\%$ số chiều từ $21$ xuống \textbf{Top $13$ đặc trưng} (\texttt{GenHlth}, \texttt{HighBP}, \texttt{BMI}, \texttt{HighChol}, \texttt{Age}, \texttt{DiffWalk}, \texttt{PhysHlth}, \texttt{HeartDiseaseorAttack}, \texttt{Income}, \texttt{Education}, \texttt{PhysActivity}, \texttt{Stroke}, \texttt{MentHlth}) bảo toàn $93.83\%$ tổng Gini Importance. Kiểm chứng tính lại xếp hạng chỉ trên tập Train $80\%$ xác nhận danh sách và thứ tự Top 13 trùng khớp $100\%$, đồng thời loại bỏ 8 biến tín hiệu yếu/nhiễu (\texttt{CholCheck}, \texttt{HvyAlcoholConsump}, \texttt{Smoker}, \texttt{Veggies}, \texttt{Fruits}, \texttt{Sex}, \texttt{NoDocbcCost}, \texttt{AnyHealthcare}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig-data/fig07_pca_analysis.png}
+    \caption{Phân tích giảm chiều PCA trên tập Train (21 biến): tỷ lệ phương sai tích lũy và phép chiếu 2D.}
+    \label{fig:pca}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig-data/fig05_correlation_and_feature_selection.png}
+    \caption{Ma trận tương quan Pearson và xếp hạng chọn lọc đặc trưng đa tiêu chí tạo bộ \texttt{Selected} 13 biến.}
+    \label{fig:fs}
+\end{figure}
+
+\subsection{Thiết kế quy trình huấn luyện, cân bằng mẫu và chọn ngưỡng Out-of-Fold}
+Để đảm bảo tính khách quan và loại bỏ hoàn toàn rò rỉ dữ liệu (\textit{Data Leakage}), toàn bộ thực nghiệm dùng chung hàm \texttt{load\_split\_data} (\texttt{src/metrics.py}) tách phân tầng $80\%$ Train ($199{,}188$ mẫu) và $20\%$ Test cố định ($49{,}797$ mẫu: $41{,}820$ âm, $7{,}977$ dương; \texttt{random\_state = 42}). Cấu hình huấn luyện và chọn ngưỡng ngoài mẫu của các mô hình được chuẩn hóa như sau:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Đối chứng chiến lược cân bằng mẫu trên tập Train:} Thử nghiệm 5-Fold Stratified CV với \texttt{imblearn.pipeline.Pipeline} so sánh 4 phương án (Không cân bằng, \texttt{class\_weight="balanced"}, \texttt{RandomUnderSampler 1:1}, và \texttt{SMOTE 1:1}) chỉ áp dụng trong fold huấn luyện (kết quả tại Mục~4.1 chứng minh \texttt{class\_weight="balanced"} tối ưu nhất cả về $F_2$, $\text{ROC-AUC}$ lẫn thời gian).
+    \item \textbf{Logistic Regression:} Pipeline \texttt{StandardScaler} + \texttt{LogisticRegression} ($L_2$, \texttt{class\_weight=} \texttt{"balanced"}, solver \texttt{lbfgs}). Lưới $C \in \{10^{-4}, 10^{-3}, 10^{-2}, 10^{-1}, 1, 10\}$ qua Stratified 5-Fold CV chọn $C = 0.001$; ngưỡng $\tau^*$ chọn trên xác suất Out-of-Fold (OOF) của Train ($\tau = 0.42$ Full, $\tau = 0.41$ Selected).
+    \item \textbf{Decision Tree (CART):} Chẩn đoán quá khớp bằng Validation Curve (Hình~\ref{fig:diag_curves}a; cây tự do sâu $43$ tầng đạt Train AUC $1.000$ nhưng Test AUC tụt về $0.5978$). Tinh chỉnh \texttt{GridSearchCV} 5-Fold ($48$ tổ hợp, $240$ lượt fit) chọn \texttt{max\_depth = 8}, \texttt{min\_samples\_leaf = 100}, \texttt{criterion = 'entropy'}, \texttt{ccp\_alpha = 0.0}, \texttt{class\_weight = 'balanced'}. Ngưỡng $\tau^*$ được chọn bằng dự đoán \textbf{OOF 5-Fold CV trên Train} ($\tau = 0.43$ cho cả Full và Selected), khắc phục triệt để lỗi dò ngưỡng trên Test.
+    \item \textbf{Baseline MLP (PyTorch):} Kiến trúc hình phễu $\text{Input}(d) \to 64 \to 32 \to 1$ kèm \texttt{BatchNorm1d}, \texttt{ReLU}, \texttt{Dropout(0.2)}, tối ưu \texttt{AdamW} ($\text{lr}=10^{-3}, \text{weight\_decay}=10^{-4}$, batch $1024$) với \texttt{BCEWithLogitsLoss} ($\text{pos\_weight} = 5.2427$) và Early Stopping (\texttt{patience = 4}) trên tập Validation $15\%$ tách từ Train ($169{,}309$ Sub-Train / $29{,}879$ Val, Hình~\ref{fig:diag_curves}b). Bộ \texttt{StandardScaler} được lưu thành tệp \texttt{mlp\_scaler\_*.joblib} khớp xác suất với sai số $< 1.8 \times 10^{-7}$.
+    \item \textbf{Soft Voting Ensemble (Equal \& Weighted):} Gộp dự đoán theo tỷ lệ đều ($1/3$ mỗi mô hình) và trọng số ưu tiên MLP ($0.35\,\text{LR} + 0.25\,\text{DT} + 0.40\,\text{MLP}$). Để chọn ngưỡng Ensemble không rò rỉ, bản sao của LR và DT được khớp riêng trên đúng $68\%$ Sub-Train của MLP nhằm sinh xác suất hoàn toàn ngoài mẫu trên $12\%$ Validation, sau đó mới áp dụng ngưỡng chốt đánh giá đúng một lần trên tập Test.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.88\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig_dt_validation_curve.png}
+        \caption{Validation Curve chẩn đoán quá khớp theo \texttt{max\_depth} của Decision Tree (5-Fold CV).}
+    \end{subfigure}
+    \par\smallskip
+    \begin{subfigure}[b]{0.92\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig_mlp_learning_curves.png}
+        \caption{Đường cong học tập (Train/Val Loss) và điểm dừng sớm Early Stopping của Baseline MLP.}
+    \end{subfigure}
+    \caption{Biểu đồ chẩn đoán quá khớp và kiểm soát hội tụ cho Decision Tree (a) và Baseline MLP (b).}
+    \label{fig:diag_curves}
+\end{figure}
+
+\subsection{Thiết kế kiến trúc trang Web ứng dụng sàng lọc trực tuyến}
+Để đáp ứng chuẩn đầu ra \texttt{L.O.4.3} (Giai đoạn 4), nhóm thiết kế một \textbf{trang Web khảo sát đơn giản} tại thư mục \texttt{app/} sử dụng máy chủ HTTP đa luồng tích hợp sẵn của Python (\texttt{ThreadingHTTPServer} tại \texttt{app/main.py}) kết hợp giao diện đơn trang HTML/CSS/JS (\texttt{app/static/index.html}), chạy độc lập trên mọi hệ điều hành Windows/Linux/Docker mà không phụ thuộc trình biên dịch ngoài:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Đầu vào tối gọn (13 câu hỏi bộ \texttt{Selected}):} Người dùng trả lời trực tiếp 13 câu hỏi sức khỏe (hỗ trợ nhập Chiều cao \& Cân nặng tự tính \texttt{BMI} theo chuẩn WHO) hoặc bấm 3 nút điền mẫu nhanh để trải nghiệm.
+    \item \textbf{Luồng xử lý thời gian thực (\texttt{POST /api/predict}):} Backend kiểm tra miền hợp lệ của toàn bộ 13 trường $\to$ đưa qua \texttt{logreg\_selected.joblib}, \texttt{decision\_tree\_selected.joblib}, và \texttt{mlp\_scaler\_selected.joblib + mlp\_selected.pt} $\to$ tính điểm nguy cơ Weighted Ensemble và đối chiếu ngưỡng $\tau^* = 0.41$.
+    \item \textbf{Giải thích cá nhân và khuyến nghị:} Sử dụng \texttt{shap.PermutationExplainer} trên tập nền phân tầng $64$ mẫu (\texttt{shap\_background\_selected.npy}) để tính đóng góp của từng câu trả lời ngay trong $< 0.2$ giây, đồng thời sinh khuyến nghị hành động dựa trên các yếu tố có thể thay đổi (\texttt{BMI}, \texttt{PhysActivity}, kiểm soát huyết áp/mỡ máu).
+\end{itemize}

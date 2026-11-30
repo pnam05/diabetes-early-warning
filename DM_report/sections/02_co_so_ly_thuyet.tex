@@ -1,0 +1,58 @@
+\section{Cơ sở lý thuyết}
+\label{sec:co_so_ly_thuyet}
+
+\subsection{Quy trình KDD / CRISP-DM và Tiền xử lý dữ liệu}
+Quy trình Khám phá tri thức trong cơ sở dữ liệu (\textit{Knowledge Discovery in Databases --- KDD}) và chuẩn công nghiệp \textit{CRISP-DM} \cite{han2022datamining, witten2011data} tổ chức bài toán khai phá dữ liệu thành chuỗi khép kín gồm năm giai đoạn: (1) Hiểu bài toán và dữ liệu (\textit{Business \& Data Understanding}); (2) Tiền xử lý dữ liệu (\textit{Data Preprocessing}); (3) Mô hình hóa và tinh chỉnh (\textit{Modeling \& Tuning}); (4) Đánh giá đa chiều và diễn giải tri thức (\textit{Evaluation \& Explainability}); và (5) Triển khai ứng dụng (\textit{Deployment}).
+
+Trong giai đoạn tiền xử lý dữ liệu dạng bảng y tế, các nền tảng lý thuyết chính được áp dụng gồm:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Chuẩn hóa $z$-score (\texttt{StandardScaler}):} Biến đổi mỗi đặc trưng $x_j$ về trung bình $0$ và độ lệch chuẩn $1$ theo $z_j = (x_j - \mu_j)/\sigma_j$ (chỉ ước lượng $\mu_j, \sigma_j$ trên tập Train để tránh rò rỉ dữ liệu).
+    \item \textbf{Kiểm định đa cộng tuyến (VIF) và Chọn lọc đặc trưng đa tiêu chí:} Hệ số phóng đại phương sai $\text{VIF}_j = 1 / (1 - R_j^2)$ đo mức độ tuyến tính phụ thuộc giữa biến $X_j$ với các biến còn lại (an toàn khi $\text{VIF}_j < 5$). Để chọn tập đặc trưng tối ưu, kết hợp ba họ thước đo bổ trợ nhau: tương quan tuyến tính $|r(X_j, Y)|$, thông tin tương hỗ phi tuyến $I(X_j; Y) = \sum_{x,y} P(x,y)\log\frac{P(x,y)}{P(x)P(y)}$ và độ giảm tạp chất Gini từ rừng ngẫu nhiên (\textit{Mean Decrease in Impurity --- MDI}) \cite{han2022datamining}.
+    \item \textbf{Phân tích thành phần chính (PCA):} Tìm các trục trực giao $\mathbf{v}_1, \ldots, \mathbf{v}_k$ tương ứng với trị riêng lớn nhất của ma trận hiệp phương sai dữ liệu chuẩn hóa nhằm đánh giá cấu trúc phương sai và trực quan hóa độ tách biệt giữa các lớp trong không gian hai chiều.
+    \item \textbf{Xử lý mất cân bằng lớp:} Bao gồm hai nhóm tiếp cận chính: (i) \textit{Tái lấy mẫu dữ liệu} (\textit{Random Undersampling} cắt giảm lớp đa số, hoặc \textit{SMOTE} nội suy tuyến tính sinh mẫu lớp thiểu số theo $k$-láng giềng gần nhất); và (ii) \textit{Học nhạy chi phí (Cost-Sensitive Learning)} gán trọng số nghịch đảo tần suất $s_c = N / (2 N_c)$ trực tiếp vào hàm mất mát mà không làm biến dạng phân phối đặc trưng gốc.
+\end{itemize}
+
+\subsection{Các mô hình phân lớp được sử dụng}
+
+\subsubsection{Logistic Regression (Baseline tuyến tính)}
+Logistic Regression mô hình hóa xác suất hậu nghiệm của lớp dương thông qua hàm Sigmoid tác động lên tổ hợp tuyến tính $z = \mathbf{w}^\top\mathbf{x} + b$ \cite{tran2020khai}:
+\begin{equation}
+    P(y = 1 \mid \mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad
+    \ln \frac{P(y = 1 \mid \mathbf{x})}{P(y = 0 \mid \mathbf{x})} = \mathbf{w}^\top\mathbf{x} + b.
+\end{equation}
+Khi tích hợp trọng số lớp $s_{y_n}$ và điều chuẩn $L_2$ (Ridge) với siêu tham số $C > 0$, hàm mục tiêu lồi chặt được tối ưu bằng thuật toán tựa Newton \texttt{lbfgs}:
+\begin{equation}
+    J(\mathbf{w}, b) = \frac{1}{2}\|\mathbf{w}\|_2^2 - C \sum_{n=1}^{N} s_{y_n}\Big[ y_n \ln \hat{y}_n + (1 - y_n)\ln(1 - \hat{y}_n) \Big].
+\end{equation}
+Ưu điểm nổi bật của mô hình là hội tụ về nghiệm toàn cục duy nhất và diễn giải trực tiếp tác động của từng đặc trưng chuẩn hóa thông qua tỷ số chênh $\text{OR}_j = e^{w_j}$.
+
+\subsubsection{Cây quyết định (Decision Tree --- CART) và Tập luật phân lớp}
+Thuật toán CART (\textit{Classification and Regression Trees}) \cite{han2022datamining, tran2020khai} phân hoạch đệ quy không gian đặc trưng thành các siêu khối chữ nhật rời nhau $R_1, \ldots, R_M$. Tại mỗi nút nội bộ $t$, thuật toán chọn cặp (đặc trưng $j$, ngưỡng $\theta$) tối đa hóa độ giảm bất thuần $\Delta I(s, t) = I(t) - \frac{N_{t_L}}{N_t} I(t_L) - \frac{N_{t_R}}{N_t} I(t_R)$, với hai tiêu chí bất thuần phổ biến theo phân phối lớp có trọng số $p(k \mid t)$:
+\begin{equation}
+    I_{\text{Gini}}(t) = 1 - \sum_{k=0}^{1} p(k \mid t)^2, \qquad
+    I_{\text{Entropy}}(t) = -\sum_{k=0}^{1} p(k \mid t)\log_2 p(k \mid t).
+\end{equation}
+Để tránh quá khớp, cây được kiểm soát bằng tiền tỉa nhánh (\texttt{max\_depth}, \texttt{min\_samples\_leaf}) và hậu tỉa nhánh (\texttt{ccp\_alpha}). Mỗi đường đi từ gốc đến lá $R_m$ tương ứng với một luật logic \texttt{IF (điều kiện) THEN (nhãn)}, có thể lượng hóa trực tiếp bằng các độ đo khai phá luật kinh điển:
+\begin{equation}
+    \text{Support}(R_m) = \frac{|R_m|}{N},\;\;
+    \text{Confidence}(R_m) = P(Y=1 \mid \mathbf{x} \in R_m),\;\;
+    \text{Lift}(R_m) = \frac{\text{Confidence}(R_m)}{P(Y=1)}.
+\end{equation}
+
+\subsubsection{Mạng nơ-ron đa tầng (Multi-Layer Perceptron --- MLP)}
+MLP là mạng truyền thẳng phi tuyến học các tổ hợp đặc trưng bậc cao thông qua chuỗi tầng kết nối đầy đủ kết hợp chuẩn hóa theo lô (\texttt{BatchNorm1d}), hàm kích hoạt phi tuyến $\text{ReLU}(u) = \max(0, u)$ và điều hòa \texttt{Dropout}. Với đầu ra dạng logit $z_i \in \mathbb{R}$, hàm mất mát \texttt{BCEWithLogitsLoss} có trọng số dương $w_p = N_0 / N_1$ đảm bảo ổn định số học khi huấn luyện bằng bộ tối ưu \texttt{AdamW} kết hợp dừng sớm (\textit{Early Stopping}):
+\begin{equation}
+    \mathcal{L}_{\text{MLP}} = \frac{1}{n}\sum_{i=1}^{n} \Big[ w_p y_i \log(1 + e^{-z_i}) + (1 - y_i)\log(1 + e^{z_i}) \Big].
+\end{equation}
+
+\subsection{Kỹ thuật học tổ hợp (Soft Voting Ensemble)}
+Soft Voting Ensemble kết hợp điểm xác suất đầu ra từ $K$ mô hình độc lập có cấu trúc bổ trợ nhau (tuyến tính, rẽ nhánh bậc thang trực giao và mạng nơ-ron phi tuyến trơn) theo tổ hợp lồi $\hat{p}_{\text{ens}}(\mathbf{x}) = \sum_{k=1}^{K} \alpha_k \hat{p}_k(\mathbf{x})$ với $\alpha_k \ge 0, \sum_k \alpha_k = 1$. Việc trung bình hóa có trọng số giúp giảm phương sai ước lượng và làm mượt các vùng xác suất rời rạc của cây quyết định.
+
+\subsection{Độ đo đánh giá mất cân bằng và Giải thích mô hình khả diễn (XAI)}
+Trên dữ liệu mất cân bằng ($16.02\%$ lớp dương), độ chính xác tổng thể (\textit{Accuracy}) dễ gây ngộ nhận. Báo cáo sử dụng hệ thống thước đo đa chiều:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \textbf{$F_2$-Score:} $F_2 = \frac{5\,\mathrm{Precision}\cdot\mathrm{Recall}}{4\,\mathrm{Precision}+\mathrm{Recall}} = \frac{5\,\mathrm{TP}}{5\,\mathrm{TP}+4\,\mathrm{FN}+\mathrm{FP}}$, phạt sai sót bỏ sót bệnh (FN) nặng gấp $4$ lần cảnh báo nhầm (FP), dùng làm hàm mục tiêu chọn ngưỡng phân loại $\tau^*$.
+    \item \textbf{ROC-AUC và Average Precision (AP / PR-AUC):} Đánh giá chất lượng xếp hạng nguy cơ độc lập với ngưỡng; trong đó $\text{AP} = \sum_i (R_i - R_{i-1})P_i$ nhạy trực tiếp với hiệu quả trên lớp thiểu số (mốc xếp hạng ngẫu nhiên bằng tỷ lệ lớp dương $0.1602$).
+    \item \textbf{SHAP (\textit{SHapley Additive exPlanations}) \cite{lundberg2017shap}:} Xuất phát từ lý thuyết trò chơi hợp tác, phân rã chênh lệch giữa dự đoán tại mẫu $\mathbf{x}$ và kỳ vọng nền $\phi_0 = \mathbb{E}[f(X)]$ thành tổng cộng tính chính xác các đóng góp $\phi_j$ của từng đặc trưng: $f(\mathbf{x}) = \phi_0 + \sum_{j=1}^{d} \phi_j(\mathbf{x})$.
+    \item \textbf{LIME (\textit{Local Interpretable Model-agnostic Explanations}) \cite{ribeiro2016lime}:} Xấp xỉ mô hình hộp đen $f$ tại vùng lân cận quanh mẫu $\mathbf{x}$ bằng một mô hình tuyến tính thưa có trọng số khoảng cách $\pi_{\mathbf{x}}$, giúp kiểm chứng độc lập chiều tác động cục bộ với SHAP.
+\end{itemize}

@@ -1,0 +1,15 @@
+.venv/
+venv/
+env/
+.git/
+.gitignore
+.vscode/
+.idea/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.DS_Store
+DM_report/
+slides/
+Report_CO3029.pdf
+Danh sách BTL.pdf

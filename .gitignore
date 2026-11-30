@@ -1,0 +1,32 @@
+# Python & Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+DM_report/*.aux
+DM_report/*.log
+DM_report/*.out
+DM_report/*.toc
+DM_report/*.synctex.gz
+DM_report/main.pdf
+
+# Heavy datasets (download via src/download_assets.py)
+data/raw/*.csv
+data/processed/*.csv
+slides/
+# Heavy model outputs & full checkpoints (keep only 6 Selected Web App files)
+models/*.npy
+models/*.csv
+models/*_full.*
+models/decision_tree_metrics.json
+models/xai_summary.json
+
+!models/logreg_selected.joblib
+!models/decision_tree_selected.joblib
+!models/mlp_scaler_selected.joblib
+!models/mlp_selected.pt
+!models/shap_background_selected.npy
+!models/web_app_config.json

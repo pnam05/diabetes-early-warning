@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T5]{fontenc}
+    \usepackage[vietnamese]{babel}
+\else
+    \usepackage{fontspec}
+    \setmainfont{cmunrm.otf}[
+        BoldFont = cmunbx.otf,
+        ItalicFont = cmunti.otf,
+        BoldItalicFont = cmunbi.otf
+    ]
+    \setmonofont{cmuntt.otf}[Scale=0.92]
+    \usepackage[vietnamese]{babel}
+\fi
+\emergencystretch=2em
+\usepackage[left=25mm, right=20mm, top=22mm, bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{Chương \thesection:}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\setlength{\parskip}{3pt}
+\captionsetup{font=small, labelfont=bf}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\begin{document}
+
+% ==============================================================================
+% TRANG BÌA CHUẨN ĐẠI HỌC BÁCH KHOA (HCMUT) - CO3029 KHAI PHÁ DỮ LIỆU
+% ==============================================================================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay, inner sep=0, outer sep=0]
+    \draw[blue!70!black, line width=3.5pt]
+        ([xshift=-1.5cm, yshift=-2cm]current page.north east) coordinate (A) --
+        ([xshift=3cm, yshift=-2cm]current page.north west) coordinate (B) --
+        ([xshift=3cm, yshift=2cm]current page.south west) coordinate (C) --
+        ([xshift=-1.5cm, yshift=2cm]current page.south east) coordinate (D) -- cycle;
+
+    \draw[blue!70!black, line width=1pt]
+        ([yshift=0.5cm, xshift=-0.5cm]A) -- ([yshift=0.5cm, xshift=0.5cm]B) --
+        ([yshift=-0.5cm, xshift=0.5cm]B) -- ([yshift=-0.5cm, xshift=-0.5cm]B) --
+        ([yshift=0.5cm, xshift=-0.5cm]C) -- ([yshift=0.5cm, xshift=0.5cm]C) --
+        ([yshift=-0.5cm, xshift=0.5cm]C) -- ([yshift=-0.5cm, xshift=-0.5cm]D) --
+        ([yshift=0.5cm, xshift=-0.5cm]D) -- ([yshift=0.5cm, xshift=0.5cm]D) --
+        ([yshift=-0.5cm, xshift=0.5cm]A) -- ([yshift=-0.5cm, xshift=-0.5cm]A) --
+        ([yshift=0.5cm, xshift=-0.5cm]A);
+
+    \draw[blue!70!black, line width=1pt]
+        ([yshift=-0.3cm, xshift=0.3cm]A) -- ([yshift=-0.3cm, xshift=-0.3cm]B) --
+        ([yshift=0.3cm, xshift=-0.3cm]B) -- ([yshift=0.3cm, xshift=0.3cm]B) --
+        ([yshift=-0.3cm, xshift=0.3cm]C) -- ([yshift=-0.3cm, xshift=-0.3cm]C) --
+        ([yshift=0.3cm, xshift=-0.3cm]C) -- ([yshift=0.3cm, xshift=0.3cm]D) --
+        ([yshift=-0.3cm, xshift=0.3cm]D) -- ([yshift=-0.3cm, xshift=-0.3cm]D) --
+        ([yshift=0.3cm, xshift=-0.3cm]A) -- ([yshift=0.3cm, xshift=0.3cm]A) --
+        ([yshift=-0.3cm, xshift=0.3cm]A);
+\end{tikzpicture}
+
+\begin{center}
+    \vspace{5pt}
+    \textbf{\fontsize{13pt}{16pt}\selectfont ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}\\
+    \vspace{4pt}
+    \textbf{\fontsize{14pt}{17pt}\selectfont TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\
+    \vspace{4pt}
+    \textbf{\fontsize{13pt}{16pt}\selectfont KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
+\end{center}
+
+\vspace{14pt}
+\begin{center}
+    \includegraphics[width=3.6cm]{image/hcmut.png}
+\end{center}
+
+\vspace{18pt}
+\begin{center}
+    \fontsize{18pt}{22pt}\selectfont
+    \textbf{BÁO CÁO BÀI TẬP LỚN}\\
+    \vspace{6pt}
+    \fontsize{15pt}{19pt}\selectfont
+    \textbf{HỌC PHẦN: KHAI PHÁ DỮ LIỆU (CO3029)}\\[1.4em]
+    \fontsize{13pt}{16pt}\selectfont
+    \textbf{ĐỀ TÀI:}\\[0.5em]
+    \begin{minipage}{0.82\textwidth}
+        \centering
+        \fontsize{13.5pt}{18pt}\selectfont
+        \textbf{HỆ THỐNG CẢNH BÁO SỚM NGUY CƠ BỆNH TIỂU ĐƯỜNG TRÊN DỮ LIỆU KHẢO SÁT SỨC KHỎE CDC BRFSS 2015}
+    \end{minipage}
+\end{center}
+
+\vspace{20pt}
+\begin{center}
+    \textbf{\large Học kỳ HK261}
+\end{center}
+
+\vspace{10pt}
+\begin{table}[h]
+\centering
+\begin{tabular}{rlll}
+    \textbf{Bộ môn:} & Hệ Thống Thông Tin & & \\
+    \textbf{GVHD:}   & Bùi Tiến Đức & & \\
+    \textbf{SVTH:}   & Nguyễn Bá Nam       & MSSV: 2312167 & Lớp: L01 \\
+                     & Phan Trần Trung Nam & MSSV: 2312184 & Lớp: L02 \\
+\end{tabular}
+\end{table}
+
+\vfill
+\centerline{\textbf{Thành phố Hồ Chí Minh, Tháng 11 Năm 2026}}
+\vspace{0.8cm}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+
+\newpage
+\section*{Bảng Phân công Nhiệm vụ}
+\addcontentsline{toc}{section}{Bảng Phân công Nhiệm vụ}
+\begin{table}[htbp]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{|c|>{\raggedright\arraybackslash}m{0.21\textwidth}|>{\centering\arraybackslash}m{0.16\textwidth}|>{\raggedright\arraybackslash}m{0.34\textwidth}|>{\centering\arraybackslash}m{0.12\textwidth}|}
+        \hline
+        \textbf{STT} & \textbf{Thành viên} & \textbf{MSSV / Lớp} & \textbf{Nội dung phụ trách chính} & \textbf{Hoàn thành} \\ \hline
+        1 & Nguyễn Bá Nam & 2312167 (L01) & Chương 1 (Mở đầu), Chương 3.1--3.2 (EDA, Tiền xử lý, PCA, Chọn đặc trưng), Mô hình Logistic Regression \& Decision Tree (OOF, Luật If-Then) & 100\% \\ \hline
+        2 & Phan Trần Trung Nam & 2312184 (L02) & Chương 2 (Cơ sở lý thuyết), Mô hình MLP \& Soft Voting Ensemble, Giải thích XAI (SHAP/LIME), Trang Web Demo, Tổng hợp Báo cáo \& Slide & 100\% \\ \hline
+    \end{tabular}
+    \caption{Bảng phân công nhiệm vụ thực hiện bài tập lớn môn Khai phá Dữ liệu (CO3029).}
+\end{table}
+
+\newpage
+
+% ==============================================================================
+% CẤU TRÚC 5 CHƯƠNG CHUẨN BÁO CÁO KẾT QUẢ NGHIÊN CỨU
+% ==============================================================================
+\input{sections/01_mo_dau.tex}
+\input{sections/02_co_so_ly_thuyet.tex}
+\input{sections/03_phuong_phap_nghien_cuu.tex}
+\input{sections/04_ket_qua_va_thao_luan.tex}
+\input{sections/05_ket_luan.tex}
+
+% ==============================================================================
+% TÀI LIỆU THAM KHẢO
+% ==============================================================================
+\newpage
+\renewcommand{\refname}{Tài liệu tham khảo}
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+\bibitem{han2022datamining} J.~Han, J.~Pei, and H.~Tong, \textit{Data Mining: Concepts and Techniques}, 4th ed., Morgan Kaufmann Publishers, 2022.
+\bibitem{tran2020khai} Trần Minh Quang, \textit{Khai Phá Dữ Liệu và Kỹ Thuật Phân Lớp}, NXB Đại Học Quốc Gia TP. HCM, 2020.
+\bibitem{witten2011data} I.~H.~Witten, E.~Frank, and M.~A.~Hall, \textit{Data Mining: Practical Machine Learning Tools and Techniques}, 3rd ed., Elsevier, 2011.
+\bibitem{idf2021atlas} International Diabetes Federation, \textit{IDF Diabetes Atlas}, 10th ed., Brussels, Belgium, 2021.
+\bibitem{ada2024diagnosis} American Diabetes Association, ``Diagnosis and Classification of Diabetes: Standards of Care in Diabetes---2024,'' \textit{Diabetes Care}, vol.~47, Suppl.~1, pp.~S20--S42, 2024.
+\bibitem{cdc2015brfss} Centers for Disease Control and Prevention (CDC), \textit{Behavioral Risk Factor Surveillance System Survey Data (BRFSS 2015)}, Atlanta, Georgia, 2015.
+\bibitem{teboul2022kaggle} A.~Teboul, \textit{Diabetes Health Indicators Dataset}, Kaggle, 2022. [Online]. Available:\\ \url{https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset}
+\bibitem{xie2019building} Z.~Xie, O.~Nikolayeva, J.~Luo, and D.~Li, ``Building Risk Prediction Models for Type 2 Diabetes Using Machine Learning Techniques,'' \textit{Preventing Chronic Disease}, vol.~16, E130, 2019.
+\bibitem{lundberg2017shap} S.~M.~Lundberg and S.-I.~Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~4765--4774, 2017.
+\bibitem{ribeiro2016lime} M.~T.~Ribeiro, S.~Singh, and C.~Guestrin, ``Why Should I Trust You?: Explaining the Predictions of Any Classifier,'' in \textit{Proc. ACM SIGKDD Int. Conf. on Knowledge Discovery and Data Mining}, pp.~1135--1144, 2016.
+\end{thebibliography}
+
+% ==============================================================================
+% PHỤ LỤC: LIÊM CHÍNH HỌC THUẬT (KÊ KHAI AI) & HƯỚNG DẪN TÁI HIỆN
+% ==============================================================================
+\newpage
+\section*{Phụ lục A: Kê khai Minh bạch Việc Sử dụng Công cụ AI (Liêm chính Học thuật)}
+\addcontentsline{toc}{section}{Phụ lục A: Kê khai Minh bạch Sử dụng Công cụ AI}
+
+Tuân thủ quy định về liêm chính học thuật của học phần Khai phá Dữ liệu (CO3029), nhóm kê khai minh bạch phạm vi sử dụng công cụ Trí tuệ nhân tạo hỗ trợ trong quá trình thực hiện bài tập lớn:
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Công cụ hỗ trợ sử dụng:} Trợ lý lập trình AI tích hợp trong môi trường phát triển (hỗ trợ tra cứu cú pháp Python/LaTeX và kiểm tra lỗi mã nguồn).
+    \item \textbf{Phạm vi sử dụng:} Hỗ trợ gợi ý khung mã giao diện HTML/CSS cho trang Web khảo sát đơn giản, tra cứu cú pháp thư viện \texttt{shap}/\texttt{lime}/\texttt{imblearn}, kiểm tra lỗi định dạng bảng biểu LaTeX và rà soát chính tả trình bày.
+    \item \textbf{Cam kết học thuật:} Toàn bộ quá trình khám phá dữ liệu, thiết kế tiêu chí tiền xử lý, chạy thực nghiệm các mô hình, kiểm chứng chống rò rỉ dữ liệu trên tập kiểm thử, phân tích diễn giải kết quả y khoa và kiểm thử vận hành thực tế trang Web đều do nhóm tự thực thi, kiểm tra số liệu trực tiếp từ mã nguồn và chịu hoàn toàn trách nhiệm trước hội đồng đánh giá.
+\end{itemize}
+
+\section*{Phụ lục B: Tài nguyên Mã nguồn và Hướng dẫn Khởi chạy Trang Web Demo}
+\addcontentsline{toc}{section}{Phụ lục B: Tài nguyên Mã nguồn và Hướng dẫn Khởi chạy}
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Dữ liệu (\texttt{data/}):} \url{https://drive.google.com/drive/folders/1ZUIgEIbEgQ1cO4QuTUbzMaabvK7RCmMs}
+    \item \textbf{Mô hình \& Checkpoints (\texttt{models/}):} \url{https://drive.google.com/drive/folders/1-wnyLl-tX9aoFTJioJHBvnx3-XoNAx8x}
+    \item \textbf{Tải nhanh dữ liệu \& mô hình:} Chạy lệnh \texttt{python src/download\_assets.py} từ thư mục gốc dự án.
+    \item \textbf{Khởi chạy trang Web sàng lọc:} Chạy lệnh \texttt{python -m app.main {-}{-}port 8000} và truy cập địa chỉ \url{http://127.0.0.1:8000} trên trình duyệt (hoặc chạy qua \texttt{Dockerfile} mở cổng \texttt{8000}).
+\end{itemize}
+
+\end{document}

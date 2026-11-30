@@ -1,0 +1,7 @@
+Các mô hình đã huấn luyện (checkpoints .joblib, .pt) và mảng điểm dự đoán (.npy, .csv) được lưu trên Google Drive (public) để giảm dung lượng gói nộp:
+
+Google Drive (models):
+https://drive.google.com/drive/folders/1-wnyLl-tX9aoFTJioJHBvnx3-XoNAx8x?usp=sharing
+
+Hướng dẫn sử dụng:
+Tải toàn bộ các tệp trong thư mục Drive trên đặt vào đúng thư mục `models/` này để tái hiện nhanh kết quả bằng `notebooks/05_ensemble_and_evaluation.ipynb` (hoặc chạy lại lần lượt notebook `02` -> `04` để tự sinh lại toàn bộ các tệp này).

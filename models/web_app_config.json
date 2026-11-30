@@ -1,0 +1,41 @@
+{
+  "features": [
+    "GenHlth",
+    "HighBP",
+    "BMI",
+    "HighChol",
+    "Age",
+    "DiffWalk",
+    "PhysHlth",
+    "HeartDiseaseorAttack",
+    "Income",
+    "Education",
+    "PhysActivity",
+    "Stroke",
+    "MentHlth"
+  ],
+  "weights": {
+    "logreg": 0.35,
+    "dt": 0.25,
+    "mlp": 0.4
+  },
+  "threshold": 0.41,
+  "threshold_full": 0.43,
+  "test_metrics_selected": {
+    "Model": "Ensemble (Weighted)",
+    "Dataset": "Selected (13 features)",
+    "Threshold": 0.41,
+    "PR_AUC": 0.4504,
+    "ROC_AUC": 0.8195,
+    "F2_Score": 0.6261,
+    "Recall": 0.8634,
+    "Precision": 0.2982,
+    "F1_Score": 0.4433,
+    "Specificity (TNR)": 0.6125,
+    "Accuracy": 0.6526,
+    "TP": 6887,
+    "FN": 1090,
+    "FP": 16207,
+    "TN": 25613
+  }
+}

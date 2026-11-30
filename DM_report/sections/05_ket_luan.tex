@@ -1,0 +1,24 @@
+\section{Kết luận và hướng phát triển đề tài}
+\label{sec:ket_luan}
+
+\subsection{Kết luận và mức độ đáp ứng mục tiêu nghiên cứu}
+Nghiên cứu đã áp dụng hoàn chỉnh quy trình 5 giai đoạn KDD / CRISP-DM để xây dựng hệ thống cảnh báo sớm nguy cơ bệnh tiểu đường trên dữ liệu khảo sát cộng đồng CDC BRFSS 2015 ($248{,}985$ bản ghi sạch sau tiền xử lý), hoàn thành toàn bộ bốn mục tiêu đề ra ở Chương~1:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Tiền xử lý và chọn lọc đặc trưng chặt chẽ (\texttt{L.O.3}):} Xác minh lỗi gộp nhãn của tệp Kaggle nhị phân, xây dựng nhãn cảnh báo sớm bao gồm Tiền tiểu đường, lọc ngoại lai $\text{BMI}\ge 70$ và xung đột nhãn, kiểm chứng giảm chiều PCA, đối chứng thực nghiệm chứng minh \texttt{class\_weight="balanced"} ưu việt hơn \texttt{SMOTE} và \texttt{RandomUnderSampler} cả về $F_2$-Score ($0.6264$) lẫn tốc độ ($5.7\times$), đồng thời rút gọn $38.1\%$ số chiều ($21 \to 13$ biến) với độ suy giảm $\text{ROC-AUC}$ chỉ $\approx 0.003$.
+    \item \textbf{Huấn luyện và đánh giá đa mô hình không rò rỉ (\texttt{L.O.4.1}, \texttt{L.O.4.2}):} Trên tập Test độc lập ($49{,}797$ mẫu) với toàn bộ ngưỡng quyết định được chọn hoàn toàn ngoài mẫu (OOF 5-Fold / Validation), \textbf{Baseline MLP} đạt khả năng xếp hạng cao nhất ($\text{AP} = 0.4556, \text{ROC-AUC} = 0.8231$ trên Full; $0.4514$ và $0.8199$ trên Selected), còn \textbf{Weighted Soft Voting Ensemble} đạt $F_2$-Score tối ưu nhất trên cả hai bộ biến ($0.6310$ trên Full với Recall $85.62\%$; $0.6261$ trên Selected với Recall $86.34\%$), phát hiện được $76.31\%$ nhóm Tiền tiểu đường và $86.83\%$ nhóm Tiểu đường.
+    \item \textbf{Diễn giải tri thức minh bạch (\texttt{L.O.4.3}):} Tích hợp đồng bộ giải thích toàn cục và cục bộ bằng \textbf{SHAP} và \textbf{LIME} (đồng thuận chỉ ra Top 5 yếu tố \texttt{GenHlth}, \texttt{BMI}, \texttt{Age}, \texttt{HighBP}, \texttt{HighChol}) cùng tập luật \texttt{If-Then} đạt $\text{Lift}$ tới $2.73\times$.
+    \item \textbf{Đóng gói ứng dụng tương tác thực tế (\texttt{L.O.4.3}):} Hoàn thiện trang Web khảo sát đơn giản cho phép người dùng cuối nhập 13 câu trả lời và nhận dự báo nguy cơ, lời giải thích SHAP cá nhân hóa cùng khuyến nghị sức khỏe trong thời gian thực.
+\end{enumerate}
+
+\subsection{Hạn chế và hướng phát triển đề tài}
+\paragraph{Hạn chế hiện tại:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Giới hạn của dữ liệu khảo sát cắt ngang tự khai báo:} Nhãn mục tiêu trong BRFSS 2015 dựa trên việc người trả lời từng được nhân viên y tế thông báo, nên lớp âm vẫn có thể lẫn người tăng đường huyết chưa được chẩn đoán, đồng thời dữ liệu chưa tách biệt tiểu đường tuýp 1 và tuýp 2.
+    \item \textbf{Ảnh hưởng của quy tắc lọc xung đột nhãn biên:} Việc loại $4{,}096$ mẫu âm trùng đặc trưng với mẫu dương trước khi tách tập giúp tăng độ nhạy sàng lọc nhưng ẩn đi một phần độ bất định tự nhiên tại các ô xung đột.
+\end{itemize}
+
+\paragraph{Hướng phát triển khả thi gắn với mục tiêu sàng lọc sớm:}
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Hiệu chỉnh xác suất (\textit{Probability Calibration}) và bổ sung đặc trưng lâm sàng:} Áp dụng Platt Scaling / Isotonic Regression để chuyển đổi điểm nguy cơ sau \texttt{class\_weight} về xác suất hiệu chỉnh đúng thực tế dân số; tích hợp thêm bộ dữ liệu có kết quả xét nghiệm đường huyết lúc đói hoặc $\text{HbA1c}$ (như NHANES) và các chỉ số vòng eo, tiền sử gia đình nhằm kiểm chứng khả năng phát hiện ca bệnh chưa từng chẩn đoán.
+    \item \textbf{Mở rộng mô hình và triển khai theo dõi dài hạn:} Thử nghiệm các mô hình Gradient Boosting (\textit{LightGBM/CatBoost}) với tối ưu ngưỡng theo chi phí kinh tế y tế địa phương, đồng thời mở rộng trang Web thêm tính năng sàng lọc hàng loạt tệp CSV cho trạm y tế tuyến cơ sở và lưu lịch sử theo dõi chỉ số BMI/nguy cơ theo thời gian cho người dùng.
+\end{enumerate}

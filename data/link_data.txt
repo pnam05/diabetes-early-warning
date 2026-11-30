@@ -1,0 +1,12 @@
+Dữ liệu dự án (data/raw/ và data/processed/) được lưu trên Google Drive (public) để giảm dung lượng gói nộp:
+
+Google Drive (data):
+https://drive.google.com/drive/folders/1ZUIgEIbEgQ1cO4QuTUbzMaabvK7RCmMs?usp=sharing
+
+Hướng dẫn sử dụng:
+Tải toàn bộ nội dung thư mục trên (gồm `raw/` và `processed/`) đặt vào đúng thư mục `data/` này trước khi chạy notebook hoặc build Docker:
+- data/raw/diabetes_012_health_indicators_BRFSS2015.csv
+- data/raw/diabetes_binary_health_indicators_BRFSS2015.csv
+- data/raw/diabetes_binary_5050split_health_indicators_BRFSS2015.csv
+- data/processed/diabetes_full.csv
+- data/processed/diabetes_selected.csv
