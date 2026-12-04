@@ -2,12 +2,12 @@
 \label{sec:co_so_ly_thuyet}
 
 \subsection{Quy trình KDD / CRISP-DM và Tiền xử lý dữ liệu}
-Quy trình Khám phá tri thức trong cơ sở dữ liệu (\textit{Knowledge Discovery in Databases --- KDD}) và chuẩn công nghiệp \textit{CRISP-DM} \cite{han2022datamining, witten2011data} tổ chức bài toán khai phá dữ liệu thành chuỗi khép kín gồm năm giai đoạn: (1) Hiểu bài toán và dữ liệu (\textit{Business \& Data Understanding}); (2) Tiền xử lý dữ liệu (\textit{Data Preprocessing}); (3) Mô hình hóa và tinh chỉnh (\textit{Modeling \& Tuning}); (4) Đánh giá đa chiều và diễn giải tri thức (\textit{Evaluation \& Explainability}); và (5) Triển khai ứng dụng (\textit{Deployment}).
+Quy trình Khám phá tri thức trong cơ sở dữ liệu (\textit{Knowledge Discovery in Databases - KDD}) và chuẩn công nghiệp \textit{CRISP-DM} \cite{han2022datamining, witten2011data} tổ chức bài toán khai phá dữ liệu thành chuỗi khép kín gồm năm giai đoạn: (1) Hiểu bài toán và dữ liệu (\textit{Business \& Data Understanding}); (2) Tiền xử lý dữ liệu (\textit{Data Preprocessing}); (3) Mô hình hóa và tinh chỉnh (\textit{Modeling \& Tuning}); (4) Đánh giá đa chiều và diễn giải tri thức (\textit{Evaluation \& Explainability}); và (5) Triển khai ứng dụng (\textit{Deployment}).
 
 Trong giai đoạn tiền xử lý dữ liệu dạng bảng y tế, các nền tảng lý thuyết chính được áp dụng gồm:
 \begin{itemize}[leftmargin=*, itemsep=2pt]
     \item \textbf{Chuẩn hóa $z$-score (\texttt{StandardScaler}):} Biến đổi mỗi đặc trưng $x_j$ về trung bình $0$ và độ lệch chuẩn $1$ theo $z_j = (x_j - \mu_j)/\sigma_j$ (chỉ ước lượng $\mu_j, \sigma_j$ trên tập Train để tránh rò rỉ dữ liệu).
-    \item \textbf{Kiểm định đa cộng tuyến (VIF) và Chọn lọc đặc trưng đa tiêu chí:} Hệ số phóng đại phương sai $\text{VIF}_j = 1 / (1 - R_j^2)$ đo mức độ tuyến tính phụ thuộc giữa biến $X_j$ với các biến còn lại (an toàn khi $\text{VIF}_j < 5$). Để chọn tập đặc trưng tối ưu, kết hợp ba họ thước đo bổ trợ nhau: tương quan tuyến tính $|r(X_j, Y)|$, thông tin tương hỗ phi tuyến $I(X_j; Y) = \sum_{x,y} P(x,y)\log\frac{P(x,y)}{P(x)P(y)}$ và độ giảm tạp chất Gini từ rừng ngẫu nhiên (\textit{Mean Decrease in Impurity --- MDI}) \cite{han2022datamining}.
+    \item \textbf{Kiểm định đa cộng tuyến (VIF) và Chọn lọc đặc trưng đa tiêu chí:} Hệ số phóng đại phương sai $\text{VIF}_j = 1 / (1 - R_j^2)$ đo mức độ tuyến tính phụ thuộc giữa biến $X_j$ với các biến còn lại (an toàn khi $\text{VIF}_j < 5$). Để chọn tập đặc trưng tối ưu, kết hợp ba họ thước đo bổ trợ nhau: tương quan tuyến tính $|r(X_j, Y)|$, thông tin tương hỗ phi tuyến $I(X_j; Y) = \sum_{x,y} P(x,y)\log\frac{P(x,y)}{P(x)P(y)}$ và độ giảm tạp chất Gini từ rừng ngẫu nhiên (\textit{Mean Decrease in Impurity - MDI}) \cite{han2022datamining}.
     \item \textbf{Phân tích thành phần chính (PCA):} Tìm các trục trực giao $\mathbf{v}_1, \ldots, \mathbf{v}_k$ tương ứng với trị riêng lớn nhất của ma trận hiệp phương sai dữ liệu chuẩn hóa nhằm đánh giá cấu trúc phương sai và trực quan hóa độ tách biệt giữa các lớp trong không gian hai chiều.
     \item \textbf{Xử lý mất cân bằng lớp:} Bao gồm hai nhóm tiếp cận chính: (i) \textit{Tái lấy mẫu dữ liệu} (\textit{Random Undersampling} cắt giảm lớp đa số, hoặc \textit{SMOTE} nội suy tuyến tính sinh mẫu lớp thiểu số theo $k$-láng giềng gần nhất); và (ii) \textit{Học nhạy chi phí (Cost-Sensitive Learning)} gán trọng số nghịch đảo tần suất $s_c = N / (2 N_c)$ trực tiếp vào hàm mất mát mà không làm biến dạng phân phối đặc trưng gốc.
 \end{itemize}
@@ -26,7 +26,7 @@ Khi tích hợp trọng số lớp $s_{y_n}$ và điều chuẩn $L_2$ (Ridge) v
 \end{equation}
 Ưu điểm nổi bật của mô hình là hội tụ về nghiệm toàn cục duy nhất và diễn giải trực tiếp tác động của từng đặc trưng chuẩn hóa thông qua tỷ số chênh $\text{OR}_j = e^{w_j}$.
 
-\subsubsection{Cây quyết định (Decision Tree --- CART) và Tập luật phân lớp}
+\subsubsection{Cây quyết định (Decision Tree - CART) và Tập luật phân lớp}
 Thuật toán CART (\textit{Classification and Regression Trees}) \cite{han2022datamining, tran2020khai} phân hoạch đệ quy không gian đặc trưng thành các siêu khối chữ nhật rời nhau $R_1, \ldots, R_M$. Tại mỗi nút nội bộ $t$, thuật toán chọn cặp (đặc trưng $j$, ngưỡng $\theta$) tối đa hóa độ giảm bất thuần $\Delta I(s, t) = I(t) - \frac{N_{t_L}}{N_t} I(t_L) - \frac{N_{t_R}}{N_t} I(t_R)$, với hai tiêu chí bất thuần phổ biến theo phân phối lớp có trọng số $p(k \mid t)$:
 \begin{equation}
     I_{\text{Gini}}(t) = 1 - \sum_{k=0}^{1} p(k \mid t)^2, \qquad
@@ -41,7 +41,7 @@ Thuật toán CART (\textit{Classification and Regression Trees}) \cite{han2022d
 \end{aligned}
 \end{equation}
 
-\subsubsection{Mạng nơ-ron đa tầng (Multi-Layer Perceptron --- MLP)}
+\subsubsection{Mạng nơ-ron đa tầng (Multi-Layer Perceptron - MLP)}
 MLP là mạng truyền thẳng phi tuyến học các tổ hợp đặc trưng bậc cao thông qua chuỗi tầng kết nối đầy đủ kết hợp chuẩn hóa theo lô (\texttt{BatchNorm1d}), hàm kích hoạt phi tuyến $\text{ReLU}(u) = \max(0, u)$ và điều hòa \texttt{Dropout}. Với đầu ra dạng logit $z_i \in \mathbb{R}$, hàm mất mát \texttt{BCEWithLogitsLoss} có trọng số dương $w_p = N_0 / N_1$ đảm bảo ổn định số học khi huấn luyện bằng bộ tối ưu \texttt{AdamW} kết hợp dừng sớm (\textit{Early Stopping}):
 \begin{equation}
     \mathcal{L}_{\text{MLP}} = \frac{1}{n}\sum_{i=1}^{n} \Big[ w_p y_i \log(1 + e^{-z_i}) + (1 - y_i)\log(1 + e^{z_i}) \Big].

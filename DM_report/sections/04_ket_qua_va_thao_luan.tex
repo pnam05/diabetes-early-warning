@@ -94,14 +94,14 @@ Khi rút gọn $38.1\%$ số câu hỏi từ $21$ xuống $13$ biến (\texttt{S
 
 Phân tích lỗi chi tiết trên bốn nhóm kết quả (Hình~\ref{fig:error_profile}):
 \begin{itemize}[leftmargin=*, itemsep=2pt]
-    \item \textbf{Dương tính thật (TP --- $6{,}830$ ca trên Full):} Có hồ sơ hội chứng chuyển hóa rất đậm nét ($82.5\%$ cao huyết áp, $72.4\%$ mỡ máu cao, $\text{BMI}=32.5$, $\text{GenHlth}=3.41$). Khi tách riêng theo nhãn gốc \texttt{Diabetes\_012}, mô hình phát hiện được \textbf{$699/916$ ca Tiền tiểu đường (Recall $76.31\%$)} và \textbf{$6{,}131/7{,}061$ ca Tiểu đường (Recall $86.83\%$)}, chứng minh giá trị cảnh báo sớm thực chất.
-    \item \textbf{Âm tính giả (FN --- $1{,}147$ ca trên Full):} Có hồ sơ bề ngoài rất gần người khỏe mạnh ($\text{BMI}=27.0$ so với $26.0$ ở TN; chỉ $25.9\%$ cao huyết áp và $\text{GenHlth}=2.27$). Có $811$ ca ($10.17\%$ lớp dương) bị cả ba mô hình đơn lẻ cùng bỏ sót, phản ánh các trường hợp không có triệu chứng nền rõ ràng hoặc thuộc tiểu đường tuýp 1.
-    \item \textbf{Dương tính giả (FP --- $15{,}380$ ca trên Full):} Có tới $73.6\%$ báo cáo cao huyết áp, $63.1\%$ mỡ máu cao và $\text{BMI}=30.5$. Dù mang nhãn âm trên khảo sát, nhóm này tập trung nhiều yếu tố nguy cơ chuyển hóa cao (và có thể chứa người mắc bệnh chưa từng đi xét nghiệm), nên việc gắn cờ khuyến nghị kiểm tra đường huyết là hợp lý về mặt y tế dự phòng.
+    \item \textbf{Dương tính thật (TP - $6{,}830$ ca trên Full):} Có hồ sơ hội chứng chuyển hóa rất đậm nét ($82.5\%$ cao huyết áp, $72.4\%$ mỡ máu cao, $\text{BMI}=32.5$, $\text{GenHlth}=3.41$). Khi tách riêng theo nhãn gốc \texttt{Diabetes\_012}, mô hình phát hiện được \textbf{$699/916$ ca Tiền tiểu đường (Recall $76.31\%$)} và \textbf{$6{,}131/7{,}061$ ca Tiểu đường (Recall $86.83\%$)}, chứng minh giá trị cảnh báo sớm thực chất.
+    \item \textbf{Âm tính giả (FN - $1{,}147$ ca trên Full):} Có hồ sơ bề ngoài rất gần người khỏe mạnh ($\text{BMI}=27.0$ so với $26.0$ ở TN; chỉ $25.9\%$ cao huyết áp và $\text{GenHlth}=2.27$). Có $811$ ca ($10.17\%$ lớp dương) bị cả ba mô hình đơn lẻ cùng bỏ sót, phản ánh các trường hợp không có triệu chứng nền rõ ràng hoặc thuộc tiểu đường tuýp 1.
+    \item \textbf{Dương tính giả (FP - $15{,}380$ ca trên Full):} Có tới $73.6\%$ báo cáo cao huyết áp, $63.1\%$ mỡ máu cao và $\text{BMI}=30.5$. Dù mang nhãn âm trên khảo sát, nhóm này tập trung nhiều yếu tố nguy cơ chuyển hóa cao (và có thể chứa người mắc bệnh chưa từng đi xét nghiệm), nên việc gắn cờ khuyến nghị kiểm tra đường huyết là hợp lý về mặt y tế dự phòng.
 \end{itemize}
 
 \subsection{Giải thích mô hình bằng SHAP, LIME và Tập luật If-Then}
 
-\paragraph{Giải thích toàn cục bằng SHAP (Weighted Ensemble --- 13 biến).}
+\paragraph{Giải thích toàn cục bằng SHAP (Weighted Ensemble - 13 biến).}
 Hình~\ref{fig:shap_global} trình bày kết quả \texttt{shap.PermutationExplainer} trên mẫu kiểm thử phân tầng ($400$ mẫu, tập nền $64$ mẫu): năm yếu tố chi phối mạnh nhất đến xác suất cảnh báo là \texttt{GenHlth} ($\text{Mean }|\text{SHAP}| = 9.10\%$), \texttt{BMI} ($7.57\%$), \texttt{Age} ($6.54\%$), \texttt{HighBP} ($6.22\%$) và \texttt{HighChol} ($5.15\%$), kế tiếp là \texttt{Income} ($1.51\%$) và \texttt{HeartDiseaseorAttack} ($0.82\%$). Biểu đồ Beeswarm (Hình~\ref{fig:shap_global}B) xác nhận chiều tác động hoàn toàn nhất quán với y khoa: giá trị cao (chấm đỏ) của \texttt{GenHlth}, \texttt{BMI}, \texttt{Age}, \texttt{HighBP}, \texttt{HighChol} đều đẩy xác suất sang phía dương, trong khi \texttt{Income} cao kéo giảm nguy cơ.
 
 \begin{figure}[htbp]
@@ -115,7 +115,7 @@ Hình~\ref{fig:shap_global} trình bày kết quả \texttt{shap.PermutationExpl
 Hình~\ref{fig:shap_local} và Hình~\ref{fig:lime_local} đối chiếu lời giải thích của SHAP và LIME trên đúng hai ca bệnh thực tế trong tập Test:
 \begin{itemize}[leftmargin=*, itemsep=2pt]
     \item \textbf{Ca TP Tiền tiểu đường (mẫu \#215, $p = 0.6349 \ge 0.41$):} Dù người này chưa có mỡ máu cao (\texttt{HighChol}=0, kéo giảm $-4.87\%$) và vẫn tập thể dục, cả SHAP và LIME đều đồng thuận bốn yếu tố chính đẩy nguy cơ vượt xa ngưỡng là tuổi $70\text{--}74$ (\texttt{Age}=11, $+8.70\%$), huyết áp cao (\texttt{HighBP}=1, $+7.94\%$), sức khỏe tổng quát trung bình (\texttt{GenHlth}=3, $+6.50\%$) và béo phì (\texttt{BMI}=30, $+5.55\%$).
-    \item \textbf{Ca FN Bị bỏ sót (mẫu \#25, $p = 0.4098 < 0.41$):} Điểm dự đoán nằm sát ngay dưới ngưỡng chỉ $0.0002$. Dù tuổi cao (\texttt{Age}=12, $+11.51\%$) và thừa cân (\texttt{BMI}=29, $+3.51\%$) tạo lực đẩy tăng nguy cơ rất lớn, việc người bệnh tự khai không tăng huyết áp ($-5.59\%$), sức khỏe tổng quát rất tốt (\texttt{GenHlth}=2, $-4.90\%$) và không mỡ máu cao ($-4.08\%$) đã kéo điểm số rơi xuống dưới ranh giới quyết định --- minh họa trực quan lý do khó phát hiện các ca bệnh ẩn.
+    \item \textbf{Ca FN Bị bỏ sót (mẫu \#25, $p = 0.4098 < 0.41$):} Điểm dự đoán nằm sát ngay dưới ngưỡng chỉ $0.0002$. Dù tuổi cao (\texttt{Age}=12, $+11.51\%$) và thừa cân (\texttt{BMI}=29, $+3.51\%$) tạo lực đẩy tăng nguy cơ rất lớn, việc người bệnh tự khai không tăng huyết áp ($-5.59\%$), sức khỏe tổng quát rất tốt (\texttt{GenHlth}=2, $-4.90\%$) và không mỡ máu cao ($-4.08\%$) đã kéo điểm số rơi xuống dưới ranh giới quyết định - minh họa trực quan lý do khó phát hiện các ca bệnh ẩn.
 \end{itemize}
 
 \begin{figure}[htbp]
