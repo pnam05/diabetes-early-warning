@@ -199,7 +199,7 @@ def format_feature_value(feature: str, value: float) -> str:
 def evaluate_decision_rule(answers: dict[str, float]) -> dict[str, Any]:
     """
     Đối chiếu hồ sơ cá nhân với 8 nút lá phân lớp If-Then của cây quyết định CART nông (độ sâu 3)
-    đã kiểm định độc lập trên N_test = 49,797 mẫu (Bảng 4.3 báo cáo CO3029, tỷ lệ nền 16.02%).
+    đã kiểm định độc lập trên N_test = 49,797 mẫu (Bảng 5 — Mục 4.3 báo cáo CO3029, tỷ lệ nền 16.02%).
     """
     high_bp = float(answers["HighBP"]) > 0.5
     gen_poor = float(answers["GenHlth"]) > 2.5
@@ -404,7 +404,11 @@ def build_radar_profile(answers: dict[str, float]) -> list[dict[str, Any]]:
             "score": round(lifestyle_score, 1),
             "threshold": 50.0,
             "exceeds": lifestyle_score > 50.0,
-            "detail": "Ít vận động" if active == 0 else "Có tập thể dục",
+            "detail": (
+                "Ít vận động"
+                if active == 0
+                else ("Có vận động • Bảo vệ XH thấp" if lifestyle_score > 50.0 else "Có tập thể dục")
+            ),
         },
     ]
     return axes
@@ -511,13 +515,14 @@ class DiabetesPredictor:
 
     def build_recommendations(self, answers: dict[str, float], risk_score: float) -> list[str]:
         recs: list[str] = []
+        thr_pct = f"{self.threshold * 100:.1f}%"
         if risk_score >= self.threshold:
             recs.append(
-                "Điểm sàng lọc vượt ngưỡng F2 (41.0%): nên chủ động xét nghiệm đường huyết lúc đói (FPG) hoặc HbA1c tại cơ sở y tế để xác nhận sớm giai đoạn tiền tiểu đường / tiểu đường."
+                f"Điểm sàng lọc vượt ngưỡng F2 ({thr_pct}): nên chủ động xét nghiệm đường huyết lúc đói (FPG) hoặc HbA1c tại cơ sở y tế để xác nhận sớm giai đoạn tiền tiểu đường / tiểu đường."
             )
         else:
             recs.append(
-                "Điểm sàng lọc hiện nằm dưới ngưỡng cảnh báo (41.0%): tiếp tục duy trì lối sống cân bằng và kiểm tra đường huyết định kỳ hằng năm."
+                f"Điểm sàng lọc hiện nằm dưới ngưỡng cảnh báo ({thr_pct}): tiếp tục duy trì lối sống cân bằng và kiểm tra đường huyết định kỳ hằng năm."
             )
 
         bmi = float(answers["BMI"])

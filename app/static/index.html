@@ -1774,6 +1774,15 @@
 
       try {
         const payload = collectPayload();
+        if (!Number.isFinite(payload.BMI) || payload.BMI < 12 || payload.BMI > 69) {
+          throw new Error("Vui lòng nhập chỉ số BMI hợp lệ trong khoảng 12.0 – 69.0 kg/m².");
+        }
+        if (!Number.isFinite(payload.PhysHlth) || payload.PhysHlth < 0 || payload.PhysHlth > 30) {
+          throw new Error("Số ngày mệt mỏi thể chất phải là số nguyên từ 0 đến 30.");
+        }
+        if (!Number.isFinite(payload.MentHlth) || payload.MentHlth < 0 || payload.MentHlth > 30) {
+          throw new Error("Số ngày căng thẳng tinh thần phải là số nguyên từ 0 đến 30.");
+        }
         const resp = await fetch("/api/predict", {
           method: "POST",
           headers: { "Content-Type": "application/json" },

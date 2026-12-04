@@ -34,9 +34,11 @@ Thuật toán CART (\textit{Classification and Regression Trees}) \cite{han2022d
 \end{equation}
 Để tránh quá khớp, cây được kiểm soát bằng tiền tỉa nhánh (\texttt{max\_depth}, \texttt{min\_samples\_leaf}) và hậu tỉa nhánh (\texttt{ccp\_alpha}). Mỗi đường đi từ gốc đến lá $R_m$ tương ứng với một luật logic \texttt{IF (điều kiện) THEN (nhãn)}, có thể lượng hóa trực tiếp bằng các độ đo khai phá luật kinh điển:
 \begin{equation}
-    \text{Support}(R_m) = \frac{|R_m|}{N},\;\;
-    \text{Confidence}(R_m) = P(Y=1 \mid \mathbf{x} \in R_m),\;\;
-    \text{Lift}(R_m) = \frac{\text{Confidence}(R_m)}{P(Y=1)}.
+\begin{aligned}
+    \text{Support}(R_m) &= \frac{|R_m|}{N}, \qquad
+    \text{Confidence}(R_m) = P(Y=1 \mid \mathbf{x} \in R_m), \\
+    \text{Lift}(R_m) &= \frac{\text{Confidence}(R_m)}{P(Y=1)}.
+\end{aligned}
 \end{equation}
 
 \subsubsection{Mạng nơ-ron đa tầng (Multi-Layer Perceptron --- MLP)}

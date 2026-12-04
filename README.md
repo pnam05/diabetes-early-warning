@@ -18,7 +18,7 @@ Dữ liệu thô/sạch và các checkpoints đã huấn luyện được lưu t
 * **Mô hình & dự đoán (`models/` — checkpoints `.joblib`, `.pt`, mảng xác suất `.npy`/`.csv`, cấu hình Web App):**  
   https://drive.google.com/drive/folders/1-wnyLl-tX9aoFTJioJHBvnx3-XoNAx8x?usp=sharing
 
-**Tải tự động bằng 1 lệnh (sau khi cài `requirements.txt`):**
+**Tải tự động bằng 1 lệnh (sau khi cài `requirements-dev.txt` để có `gdown`; 6 tệp mô hình `Selected` chạy Web đã có sẵn trong `models/`):**
 ```bash
 python src/download_assets.py
 ```
@@ -71,18 +71,18 @@ python -m venv .venv
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
 # Linux / macOS:        source .venv/bin/activate
 
-# 2. Cài đặt thư viện (Web App / Streamlit)
+# 2. Cài đặt thư viện chạy Web App / Streamlit (không cần download_assets.py vì 6 tệp Selected đã có sẵn trong models/)
 pip install --upgrade pip
 pip install -r requirements.txt
-# (Nếu cần chạy lại toàn bộ 5 notebooks & slide: pip install -r requirements-dev.txt)
 
-# 3. Tải dữ liệu & mô hình (nếu chưa có sẵn trong data/ và models/)
-python src/download_assets.py
+# (Tùy chọn) Nếu cần chạy lại toàn bộ 5 notebooks, cài thêm thư viện dev và tải dữ liệu/checkpoints đầy đủ:
+# pip install -r requirements-dev.txt
+# python src/download_assets.py
 
-# 4a. Khởi chạy trang Web Streamlit (http://localhost:8501)
+# 3a. Khởi chạy trang Web Streamlit (http://localhost:8501)
 streamlit run streamlit_app.py
 
-# 4b. Hoặc khởi chạy trang Web Python thuần (http://127.0.0.1:8000)
+# 3b. Hoặc khởi chạy trang Web Python thuần (http://127.0.0.1:8000)
 python -m app.main --host 127.0.0.1 --port 8000
 ```
 

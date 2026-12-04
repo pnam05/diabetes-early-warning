@@ -14,6 +14,10 @@
     \setmonofont{cmuntt.otf}[Scale=0.92]
     \usepackage[vietnamese]{babel}
 \fi
+\addto\captionsvietnamese{%
+    \renewcommand{\listfigurename}{Danh mục hình ảnh}%
+    \renewcommand{\listtablename}{Danh mục bảng biểu}%
+}
 \emergencystretch=2em
 \usepackage[left=25mm, right=20mm, top=22mm, bottom=22mm]{geometry}
 \usepackage{amsmath,amssymb}
@@ -40,9 +44,10 @@
 
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue!70!black,
-    citecolor=blue!70!black,
-    urlcolor=blue!70!black
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    filecolor=black
 }
 
 \begin{document}
@@ -97,7 +102,9 @@
     \textbf{BÁO CÁO BÀI TẬP LỚN}\\
     \vspace{6pt}
     \fontsize{15pt}{19pt}\selectfont
-    \textbf{HỌC PHẦN: KHAI PHÁ DỮ LIỆU (CO3029)}\\[1.4em]
+    \textbf{MÔN KHAI PHÁ DỮ LIỆU (CO3029)}\\
+    \vspace{4pt}
+    \textbf{Học kỳ HK261}\\[1.4em]
     \fontsize{13pt}{16pt}\selectfont
     \textbf{ĐỀ TÀI:}\\[0.5em]
     \begin{minipage}{0.82\textwidth}
@@ -107,16 +114,10 @@
     \end{minipage}
 \end{center}
 
-\vspace{20pt}
-\begin{center}
-    \textbf{\large Học kỳ HK261}
-\end{center}
-
-\vspace{10pt}
+\vspace{24pt}
 \begin{table}[h]
 \centering
 \begin{tabular}{rlll}
-    \textbf{Bộ môn:} & Hệ Thống Thông Tin & & \\
     \textbf{GVHD:}   & Bùi Tiến Đức & & \\
     \textbf{SVTH:}   & Nguyễn Bá Nam       & MSSV: 2312167 & Lớp: L01 \\
                      & Phan Trần Trung Nam & MSSV: 2312184 & Lớp: L02 \\
@@ -124,7 +125,7 @@
 \end{table}
 
 \vfill
-\centerline{\textbf{Thành phố Hồ Chí Minh, Tháng 11 Năm 2026}}
+\centerline{\textbf{Thành phố Hồ Chí Minh, Tháng 12 Năm 2026}}
 \vspace{0.8cm}
 \end{titlepage}
 
@@ -132,6 +133,16 @@
 \tableofcontents
 
 \newpage
+\phantomsection
+\addcontentsline{toc}{section}{Danh mục hình ảnh}
+\listoffigures
+\vspace{14pt}
+\phantomsection
+\addcontentsline{toc}{section}{Danh mục bảng biểu}
+\listoftables
+
+\newpage
+\phantomsection
 \section*{Bảng Phân công Nhiệm vụ}
 \addcontentsline{toc}{section}{Bảng Phân công Nhiệm vụ}
 \begin{table}[htbp]
@@ -187,7 +198,7 @@
 Tuân thủ quy định về liêm chính học thuật của học phần Khai phá Dữ liệu (CO3029), nhóm kê khai minh bạch phạm vi sử dụng công cụ Trí tuệ nhân tạo hỗ trợ trong quá trình thực hiện bài tập lớn:
 \begin{itemize}[leftmargin=*, itemsep=3pt]
     \item \textbf{Công cụ hỗ trợ sử dụng:} Trợ lý lập trình AI tích hợp trong môi trường phát triển (hỗ trợ tra cứu cú pháp Python/LaTeX và kiểm tra lỗi mã nguồn).
-    \item \textbf{Phạm vi sử dụng:} Hỗ trợ gợi ý khung mã giao diện HTML/CSS cho trang Web khảo sát đơn giản, tra cứu cú pháp thư viện \texttt{shap}/\texttt{lime}/\texttt{imblearn}, kiểm tra lỗi định dạng bảng biểu LaTeX và rà soát chính tả trình bày.
+    \item \textbf{Phạm vi sử dụng:} Hỗ trợ gợi ý khung mã giao diện HTML/CSS cho trang Web sàng lọc trực tuyến (HTML/CSS và Streamlit), tra cứu cú pháp thư viện \texttt{shap}/\texttt{lime}/\texttt{imblearn}, kiểm tra lỗi định dạng bảng biểu LaTeX và rà soát chính tả trình bày.
     \item \textbf{Cam kết học thuật:} Toàn bộ quá trình khám phá dữ liệu, thiết kế tiêu chí tiền xử lý, chạy thực nghiệm các mô hình, kiểm chứng chống rò rỉ dữ liệu trên tập kiểm thử, phân tích diễn giải kết quả y khoa và kiểm thử vận hành thực tế trang Web đều do nhóm tự thực thi, kiểm tra số liệu trực tiếp từ mã nguồn và chịu hoàn toàn trách nhiệm trước hội đồng đánh giá.
 \end{itemize}
 
@@ -195,10 +206,10 @@ Tuân thủ quy định về liêm chính học thuật của học phần Khai 
 \addcontentsline{toc}{section}{Phụ lục B: Tài nguyên Mã nguồn và Hướng dẫn Khởi chạy}
 
 \begin{itemize}[leftmargin=*, itemsep=3pt]
-    \item \textbf{Dữ liệu (\texttt{data/}):} \url{https://drive.google.com/drive/folders/1ZUIgEIbEgQ1cO4QuTUbzMaabvK7RCmMs}
-    \item \textbf{Mô hình \& Checkpoints (\texttt{models/}):} \url{https://drive.google.com/drive/folders/1-wnyLl-tX9aoFTJioJHBvnx3-XoNAx8x}
-    \item \textbf{Tải nhanh dữ liệu \& mô hình:} Chạy lệnh \texttt{python src/download\_assets.py} từ thư mục gốc dự án.
-    \item \textbf{Khởi chạy trang Web sàng lọc:} Chạy lệnh \texttt{python -m app.main {-}{-}port 8000} và truy cập địa chỉ \url{http://127.0.0.1:8000} trên trình duyệt (hoặc chạy qua \texttt{Dockerfile} mở cổng \texttt{8000}).
+    \item \textbf{Dữ liệu (\texttt{data/}):}\\ \url{https://drive.google.com/drive/folders/1ZUIgEIbEgQ1cO4QuTUbzMaabvK7RCmMs}
+    \item \textbf{Mô hình \& Checkpoints (\texttt{models/}):}\\ \url{https://drive.google.com/drive/folders/1-wnyLl-tX9aoFTJioJHBvnx3-XoNAx8x}
+    \item \textbf{Tải nhanh dữ liệu \& mô hình đầy đủ (cho Notebooks):} Cài \texttt{pip install -r requirements-dev.txt} (có sẵn \texttt{gdown}) và chạy lệnh \texttt{python src/download\_assets.py} từ thư mục gốc dự án; riêng 6 tệp mô hình \texttt{Selected} chạy Web App đã được đính kèm sẵn trong \texttt{models/}.
+    \item \textbf{Khởi chạy trang Web sàng lọc:} Chạy bản Python thuần với \texttt{python -m app.main {-}{-}port 8000} (\mbox{\url{http://127.0.0.1:8000}}), bản Streamlit với \texttt{streamlit run streamlit\_app.py} (\mbox{\url{http://localhost:8501}}), hoặc qua \texttt{Dockerfile} mở cổng \texttt{8000}/\texttt{8501}.
 \end{itemize}
 
 \end{document}

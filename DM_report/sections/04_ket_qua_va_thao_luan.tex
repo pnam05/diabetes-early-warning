@@ -31,6 +31,7 @@ Bảng~\ref{tab:resampling_cmp} và Hình~\ref{fig:resampling} chứng minh: ở
     \caption{So sánh $F_2$-Score trước/sau tối ưu ngưỡng (A) và thời gian chạy 5-Fold CV kèm AP (B) của 4 chiến lược cân bằng mẫu.}
     \label{fig:resampling}
 \end{figure}
+\FloatBarrier
 
 \paragraph{Kết quả đối sánh 5 cấu hình mô hình trên tập Test cố định ($N_{\text{test}} = 49{,}797$).}
 Bảng~\ref{tab:all_results} tổng hợp hiệu năng kiểm thử với toàn bộ ngưỡng $\tau^*$ được chọn hoàn toàn ngoài mẫu (OOF 5-Fold cho LR và DT; Validation ngoài mẫu cho MLP và Ensemble). Hình~\ref{fig:roc_pr} trực quan hóa đường cong ROC và Precision-Recall trên hai bộ biến.
@@ -158,20 +159,20 @@ Bảng~\ref{tab:dt_rules} tổng hợp đầy đủ $8$ luật phân lớp tươ
 \end{table}
 
 \subsection{Kết quả triển khai và minh họa trang Web dự đoán}
-Trang Web khảo sát đã được triển khai hoàn chỉnh tại \texttt{app/main.py} (\url{http://127.0.0.1:8000}) và kiểm thử thực tế qua trình duyệt với không lỗi giao diện. Hình~\ref{fig:webapp_demo} minh họa giao diện nhập liệu 13 câu hỏi gọn nhẹ và màn hình trả kết quả trực tiếp cho hồ sơ mẫu Tiền tiểu đường: mô hình Weighted Ensemble trả điểm nguy cơ \textbf{$66.1\%$} (LR $63.0\%$, DT $64.2\%$, MLP $69.9\%$), vượt ngưỡng cảnh báo $41.0\%$, đồng thời hiển thị biểu đồ SHAP cục bộ chỉ rõ 4 yếu tố đẩy tăng nguy cơ hàng đầu (\texttt{HighBP} $+8.1\%$, \texttt{GenHlth} $+7.7\%$, \texttt{HighChol} $+7.5\%$, \texttt{BMI} $+3.8\%$) kèm 4 khuyến nghị sức khỏe cá nhân hóa. Kiểm thử ngược lại với hồ sơ mẫu Người khỏe mạnh cho điểm nguy cơ \textbf{$5.3\%$} (thấp hơn nhiều so với ngưỡng $41\%$) với toàn bộ yếu tố SHAP mang chiều bảo vệ âm.
+Trang Web sàng lọc đã được triển khai hoàn chỉnh trên cả máy chủ Python thuần (\texttt{app/main.py}, \url{http://127.0.0.1:8000}) và ứng dụng Streamlit (\texttt{streamlit\_app.py}, hỗ trợ triển khai miễn phí trên Streamlit Community Cloud), kiểm thử thực tế trên trình duyệt với giao diện 2 cột \textit{Clinical Screening Studio} gồm đầy đủ biểu đồ Radar 6 trục, SHAP phân kỳ và đối chiếu luật \texttt{If-Then}. Hình~\ref{fig:webapp_demo} minh họa giao diện nhập liệu 13 câu hỏi và màn hình trả kết quả trực tiếp cho hồ sơ mẫu Tiền tiểu đường: mô hình Weighted Ensemble trả điểm nguy cơ \textbf{$66.1\%$} (LR $63.0\%$, DT $64.2\%$, MLP $69.9\%$), vượt ngưỡng cảnh báo $41.0\%$, hiển thị Hồ sơ Radar với $5/6$ trục vượt ngưỡng chuẩn, biểu đồ SHAP cục bộ chỉ rõ 4 yếu tố đẩy tăng nguy cơ hàng đầu (\texttt{HighBP} $+8.0\%$, \texttt{GenHlth} $+7.7\%$, \texttt{HighChol} $+7.6\%$, \texttt{BMI} $+3.7\%$), tự động khớp \textbf{Luật \#2} (\textit{Confidence} $27.72\%$, \textit{Lift} $1.73\times$) kèm 4 khuyến nghị sức khỏe cá nhân hóa. Kiểm thử ngược lại với hồ sơ mẫu Người khỏe mạnh cho điểm nguy cơ \textbf{$5.3\%$} (thấp hơn nhiều so với ngưỡng $41\%$) với toàn bộ yếu tố SHAP mang chiều bảo vệ âm.
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.85\textwidth}
+    \begin{subfigure}[b]{0.95\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/fig_webapp_form.png}
-        \caption{Giao diện nhập 13 câu hỏi khảo sát.}
+        \caption{Giao diện nhập 13 câu hỏi khảo sát và 3 hồ sơ mẫu lâm sàng (Clinical Screening Studio).}
     \end{subfigure}
     \par\smallskip
-    \begin{subfigure}[b]{0.85\textwidth}
+    \begin{subfigure}[b]{0.95\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/fig_webapp_result.png}
-        \caption{Kết quả dự đoán, SHAP cục bộ \& khuyến nghị.}
+        \caption{Kết quả dự đoán $66.1\%$, Hồ sơ Radar 6 trục, SHAP phân kỳ âm/dương, đối chiếu Luật \#2 và khuyến nghị.}
     \end{subfigure}
     \caption{Minh họa hoạt động thực tế của trang Web Cảnh báo sớm Nguy cơ Tiểu đường (CO3029) trên trình duyệt.}
     \label{fig:webapp_demo}

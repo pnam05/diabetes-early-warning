@@ -14,7 +14,7 @@ Dữ liệu nghiên cứu được thu thập từ kho công khai Kaggle \cite{t
 Hình~\ref{fig:eda_target}B cho thấy nhóm Tiền tiểu đường có tỷ lệ cao huyết áp ($62.9\%$), mỡ máu cao ($62.1\%$) và béo phì $\text{BMI}\ge 30$ ($51.6\%$) vượt xa nhóm Không bệnh và tiến sát nhóm Tiểu đường, khẳng định cơ sở y sinh để gộp lớp $1.0$ và $2.0$ thành lớp dương $y = 1$ (Cảnh báo sớm, $39{,}977$ mẫu --- $15.76\%$). Nhóm phân loại $21$ đặc trưng đầu vào thành 3 nhóm thang đo: 3 biến liên tục/bán liên tục (\texttt{BMI}, \texttt{PhysHlth}, \texttt{MentHlth}), 4 biến thứ bậc (\texttt{GenHlth}, \texttt{Age}, \texttt{Income}, \texttt{Education}) và 14 biến nhị phân (bệnh lý nền, lối sống, tiếp cận y tế). Khảo sát EDA trực quan (Hình~\ref{fig:eda_bmi_ord} và Hình~\ref{fig:eda_binary}) ghi nhận:
 \begin{itemize}[leftmargin=*, itemsep=2pt]
     \item \texttt{GenHlth} có tương quan mạnh nhất ($r = +0.299$): tỷ lệ mắc bệnh tăng hơn $12$ lần từ mức Xuất sắc ($3.3\%$) lên mức Kém ($40.7\%$). \texttt{Age} ($r = +0.189$) tăng gần $15$ lần đến đỉnh $24.9\%$ ở nhóm $70\text{--}74$ tuổi rồi giảm nhẹ về $21.3\%$ ở nhóm $\ge 80$ tuổi (\textit{Survivorship Bias}).
-    \item Trong 14 biến nhị phân, nhóm bệnh nền tim mạch -- chuyển hóa có tỷ số nguy cơ (\textit{Risk Ratio --- RR}) nổi trội: \texttt{HighBP} ($3.76\times$), \texttt{DiffWalk} ($2.73\times$), \texttt{HighChol} ($2.70\times$), \texttt{HeartDiseaseorAttack} ($2.58\times$), \texttt{Stroke} ($2.25\times$), còn \texttt{PhysActivity} có tác dụng bảo vệ ($0.57\times$). Ngược lại, \texttt{HvyAlcoholConsump} mang nhiễu ngược cắt ngang ($\text{RR} = 0.44\times$, \textit{Sick Quitter Effect}: người bệnh buộc kiêng rượu) và \texttt{CholCheck}/\texttt{AnyHealthcare} gần như hằng số ($>95\%$ bằng $1$, chịu thiên lệch phát hiện).
+    \item Trong 14 biến nhị phân, nhóm bệnh nền tim mạch -- chuyển hóa có tỷ số nguy cơ (\textit{Risk Ratio --- RR}) nổi trội: \texttt{HighBP} ($3.76\times$), \texttt{DiffWalk} ($2.73\times$), \texttt{HighChol} ($2.70\times$), \texttt{HeartDiseaseorAttack} ($2.58\times$), \texttt{Stroke} ($2.25\times$), còn \texttt{PhysActivity} có tác dụng bảo vệ ($0.57\times$). Ngược lại, biến uống nhiều rượu (\texttt{HvyAlcoholConsump}) mang nhiễu ngược cắt ngang ($\text{RR} = 0.44\times$, \textit{Sick Quitter Effect}: người bệnh buộc kiêng rượu) và \texttt{CholCheck}/\texttt{AnyHealthcare} gần như hằng số ($>95\%$ bằng $1$, chịu thiên lệch phát hiện).
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -30,6 +30,7 @@ Hình~\ref{fig:eda_target}B cho thấy nhóm Tiền tiểu đường có tỷ l�
     \caption{Tỷ lệ mắc bệnh theo trạng thái $0/1$ (A) và Tỷ số Nguy cơ Risk Ratio trên 14 biến nhị phân (B).}
     \label{fig:eda_binary}
 \end{figure}
+\FloatBarrier
 
 \subsection{Quy trình tiền xử lý, giảm chiều PCA và chọn lọc Top 13 đặc trưng}
 Quy trình làm sạch dữ liệu chuẩn \texttt{L.O.3} gồm ba bước nghiêm ngặt (tóm tắt tại Bảng~\ref{tab:cleaning_summary}):
@@ -54,6 +55,7 @@ Quy trình làm sạch dữ liệu chuẩn \texttt{L.O.3} gồm ba bước nghi�
 \bottomrule
 \end{tabular}
 \end{table}
+\FloatBarrier
 
 \paragraph{Kiểm định đa cộng tuyến, giảm chiều PCA và chọn lọc Top 13 đặc trưng.}
 Toàn bộ $21$ biến có $\text{VIF} \in [1.025, 1.800] \ll 5.0$, khẳng định không xảy ra đa cộng tuyến nghiêm trọng (cặp tương quan lớn nhất là \texttt{GenHlth}--\texttt{PhysHlth} với $r = 0.52$). Phân tích \textbf{PCA} khớp riêng trên tập Train $80\%$ (Hình~\ref{fig:pca}) cho thấy hai thành phần chính đầu tiên chỉ giải thích được $25.04\%$ phương sai ($\text{PC1}=16.69\%, \text{PC2}=8.36\%$), cần tới $14/21$ thành phần để đạt $\ge 80\%$ và $17/21$ thành phần cho $\ge 90\%$ phương sai; phép chiếu 2D thể hiện độ chồng lấn tự nhiên rất lớn giữa hai lớp, giải thích nguyên nhân ranh giới phân lớp có giới hạn Bayes nội tại.
@@ -73,6 +75,7 @@ Do PCA làm mất ngữ nghĩa câu hỏi khảo sát, nhóm dùng \textbf{Chọ
     \caption{Ma trận tương quan Pearson và xếp hạng chọn lọc đặc trưng đa tiêu chí tạo bộ \texttt{Selected} 13 biến.}
     \label{fig:fs}
 \end{figure}
+\FloatBarrier
 
 \subsection{Thiết kế quy trình huấn luyện, cân bằng mẫu và chọn ngưỡng Out-of-Fold}
 Để đảm bảo tính khách quan và loại bỏ hoàn toàn rò rỉ dữ liệu (\textit{Data Leakage}), toàn bộ thực nghiệm dùng chung hàm \texttt{load\_split\_data} (\texttt{src/metrics.py}) tách phân tầng $80\%$ Train ($199{,}188$ mẫu) và $20\%$ Test cố định ($49{,}797$ mẫu: $41{,}820$ âm, $7{,}977$ dương; \texttt{random\_state = 42}). Cấu hình huấn luyện và chọn ngưỡng ngoài mẫu của các mô hình được chuẩn hóa như sau:
@@ -102,9 +105,9 @@ Do PCA làm mất ngữ nghĩa câu hỏi khảo sát, nhóm dùng \textbf{Chọ
 \end{figure}
 
 \subsection{Thiết kế kiến trúc trang Web ứng dụng sàng lọc trực tuyến}
-Để đáp ứng chuẩn đầu ra \texttt{L.O.4.3} (Giai đoạn 4), nhóm thiết kế một \textbf{trang Web khảo sát đơn giản} tại thư mục \texttt{app/} sử dụng máy chủ HTTP đa luồng tích hợp sẵn của Python (\texttt{ThreadingHTTPServer} tại \texttt{app/main.py}) kết hợp giao diện đơn trang HTML/CSS/JS (\texttt{app/static/index.html}), chạy độc lập trên mọi hệ điều hành Windows/Linux/Docker mà không phụ thuộc trình biên dịch ngoài:
+Để đáp ứng chuẩn đầu ra \texttt{L.O.4.3} (Giai đoạn 4), nhóm thiết kế giao diện sàng lọc 2 cột đồng bộ (\textit{Clinical Screening Studio}) trên cả hai nền tảng dùng chung lõi suy luận \texttt{app/predictor.py}: (i) máy chủ HTTP đa luồng tích hợp sẵn của Python (\texttt{ThreadingHTTPServer} tại \texttt{app/main.py} phục vụ \texttt{app/static/index.html}), và (ii) ứng dụng \textbf{Streamlit} (\texttt{streamlit\_app.py}) tối ưu cho triển khai trực tuyến trên \textit{Streamlit Community Cloud} và \texttt{Dockerfile}:
 \begin{itemize}[leftmargin=*, itemsep=2pt]
-    \item \textbf{Đầu vào tối gọn (13 câu hỏi bộ \texttt{Selected}):} Người dùng trả lời trực tiếp 13 câu hỏi sức khỏe (hỗ trợ nhập Chiều cao \& Cân nặng tự tính \texttt{BMI} theo chuẩn WHO) hoặc bấm 3 nút điền mẫu nhanh để trải nghiệm.
-    \item \textbf{Luồng xử lý thời gian thực (\texttt{POST /api/predict}):} Backend kiểm tra miền hợp lệ của toàn bộ 13 trường $\to$ đưa qua \texttt{logreg\_selected.joblib}, \texttt{decision\_tree\_selected.joblib}, và \texttt{mlp\_scaler\_selected.joblib + mlp\_selected.pt} $\to$ tính điểm nguy cơ Weighted Ensemble và đối chiếu ngưỡng $\tau^* = 0.41$.
-    \item \textbf{Giải thích cá nhân và khuyến nghị:} Sử dụng \texttt{shap.PermutationExplainer} trên tập nền phân tầng $64$ mẫu (\texttt{shap\_background\_selected.npy}) để tính đóng góp của từng câu trả lời ngay trong $< 0.2$ giây, đồng thời sinh khuyến nghị hành động dựa trên các yếu tố có thể thay đổi (\texttt{BMI}, \texttt{PhysActivity}, kiểm soát huyết áp/mỡ máu).
+    \item \textbf{Đầu vào tối gọn (13 câu hỏi bộ \texttt{Selected}):} Người dùng trả lời trực tiếp 13 câu hỏi sức khỏe (hỗ trợ nhập Chiều cao \& Cân nặng tự tính \texttt{BMI} trên thang màu chuẩn WHO) hoặc bấm 3 nút hồ sơ mẫu lâm sàng để trải nghiệm tức thì.
+    \item \textbf{Luồng xử lý thời gian thực (\texttt{POST /api/predict} \& Streamlit):} Backend kiểm tra miền hợp lệ của toàn bộ 13 trường $\to$ đưa qua \texttt{logreg\_selected.joblib}, \texttt{decision\_tree\_selected.joblib}, và \texttt{mlp\_scaler\_selected.joblib + mlp\_selected.pt} $\to$ tính điểm nguy cơ Weighted Ensemble và đối chiếu ngưỡng $\tau^* = 0.41$ (kèm giải thích rõ đây là điểm nguy cơ chuẩn hóa từ mô hình cân bằng lớp, không phải xác suất nền dân số).
+    \item \textbf{Giải thích đa tầng (SHAP, Radar 6 trục, Luật \texttt{If-Then}) và khuyến nghị:} Sử dụng \texttt{shap.PermutationExplainer} trên tập nền phân tầng $64$ mẫu (\texttt{shap\_background\_selected.npy}, bảo vệ đa luồng bằng \texttt{threading.Lock}) để vẽ biểu đồ SHAP phân kỳ âm/dương (Top 8 hoặc đủ 13 biến) trong $< 0.2$ giây; kết hợp lớp trực quan hóa quy ước \textbf{Hồ sơ Radar 6 trục} (mốc chuẩn $50$, tách biệt với quyết định phân lớp của Ensemble), đối chiếu tự động \textbf{8 luật \texttt{If-Then}} của cây CART độ sâu 3 (kèm \textit{Confidence} và \textit{Lift}), và sinh khuyến nghị hành động dựa trên các yếu tố có thể điều chỉnh (\texttt{BMI}, \texttt{PhysActivity}, kiểm soát huyết áp/mỡ máu).
 \end{itemize}
