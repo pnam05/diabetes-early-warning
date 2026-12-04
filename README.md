@@ -7,6 +7,8 @@ Dự án Bài tập lớn môn **Khai phá Dữ liệu (CO3029 - HK261)** — Kh
 * Nguyễn Bá Nam — MSSV: `2312167` — Lớp: `L01`
 * Phan Trần Trung Nam — MSSV: `2312184` — Lớp: `L02`
 
+**Demo trực tuyến:** [Streamlit](https://diabetes-early-warning-fcjcbep4yr5pptd3f2lejw.streamlit.app/) (`https://diabetes-early-warning-fcjcbep4yr5pptd3f2lejw.streamlit.app/`)
+
 ---
 
 ## 1. Liên kết & Tải nhanh Dữ liệu (`data/`) và Mô hình (`models/`)
@@ -86,10 +88,10 @@ streamlit run streamlit_app.py
 python -m app.main --host 127.0.0.1 --port 8000
 ```
 
-### Cách 2: Deploy miễn phí lên Streamlit Community Cloud
+### Cách 2: Trang Web đã deploy trực tuyến trên Streamlit Community Cloud
 
-1. Đẩy mã nguồn lên GitHub (`.gitignore` đã tự giữ lại 6 tệp mô hình `Selected` cần thiết trong `models/` và bỏ qua `data/` nặng).
-2. Truy cập [share.streamlit.io](https://share.streamlit.io) $\rightarrow$ **New app** $\rightarrow$ chọn repository, branch và file chính **`streamlit_app.py`** $\rightarrow$ **Deploy**.
+* **Truy cập trực tiếp bản đã triển khai:** [Streamlit](https://diabetes-early-warning-fcjcbep4yr5pptd3f2lejw.streamlit.app/) (`https://diabetes-early-warning-fcjcbep4yr5pptd3f2lejw.streamlit.app/`)
+* Để tự deploy lại: đẩy mã nguồn lên GitHub (`.gitignore` đã giữ lại 6 tệp mô hình `Selected` cần thiết trong `models/` và bỏ qua `data/` nặng), sau đó truy cập [share.streamlit.io](https://share.streamlit.io) $\rightarrow$ **New app** $\rightarrow$ chọn repository, branch và file chính **`streamlit_app.py`** $\rightarrow$ **Deploy**.
 
 ### Cách 3: Docker (`Dockerfile`)
 
