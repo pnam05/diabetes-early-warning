@@ -7,6 +7,8 @@ Dự án Bài tập lớn môn **Khai phá Dữ liệu (CO3029 - HK261)** — Kh
 * Nguyễn Bá Nam — MSSV: `2312167` — Lớp: `L01`
 * Phan Trần Trung Nam — MSSV: `2312184` — Lớp: `L02`
 
+**Mã nguồn (GitHub):** https://github.com/pnam05/diabetes-early-warning
+
 **Demo trực tuyến:** [Streamlit](https://diabetes-early-warning-fcjcbep4yr5pptd3f2lejw.streamlit.app/) (`https://diabetes-early-warning-fcjcbep4yr5pptd3f2lejw.streamlit.app/`)
 
 ---
